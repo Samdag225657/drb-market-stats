@@ -1,0 +1,48 @@
+{
+  "_note": "One entry per real estate board DRB has clients in. The monthly job checks each board's page for a new report, extracts the numbers, and publishes <board>.json. 'parser' is 'trreb' (exact table parser) or 'llm' (Claude reads any board's PDF into the same format).",
+  "boards": {
+    "trreb": {
+      "name": "Toronto Regional Real Estate Board",
+      "page_url": "https://trreb.ca/market-data/market-watch/",
+      "pdf_link_pattern": "market-watch/mw\\d{4}\\.pdf",
+      "release_window_days": [
+        3,
+        12
+      ],
+      "parser": "trreb",
+      "source_label": "TRREB Market Watch"
+    },
+    "lstar": {
+      "name": "London St. Thomas Association of REALTORS",
+      "page_url": "https://www.lstar.ca/statistics",
+      "pdf_link_pattern": "Res-Market-Activity-Report.*\\.PDF",
+      "release_window_days": [
+        1,
+        15
+      ],
+      "parser": "llm",
+      "source_label": "LSTAR Residential Market Activity Report",
+      "areas_wanted": [
+        "LSTAR (all areas)",
+        "London",
+        "London East",
+        "London North",
+        "London South",
+        "St. Thomas",
+        "Strathroy-Caradoc",
+        "Middlesex Centre",
+        "Central Elgin"
+      ],
+      "_check": "Page URL and link pattern not yet verified; LSTAR has moved its PDFs between folders in 2026, which is why the job finds the link on the page instead of guessing it. Switched off until a London client signs up (it needs an ANTHROPIC_API_KEY secret).",
+      "enabled": false
+    },
+    "creb": {
+      "name": "Calgary Real Estate Board (CREB)",
+      "base_url": "https://www.creb.com/Housing_Statistics/documents/",
+      "page_url": "https://www.creb.com/Housing_Statistics/",
+      "parser": "creb",
+      "source_label": "CREB\u00ae monthly statistics",
+      "_note": "Two PDFs a month: MM_YYYY_Calgary_Monthly_Stats_Package.pdf (city, 8 districts, home types) and MM_YYYY_Regional_Monthly_Stats_Package.pdf (Airdrie, Chestermere, Okotoks...). Last year's regional report is used for the towns' year-over-year benchmark change."
+    }
+  }
+}

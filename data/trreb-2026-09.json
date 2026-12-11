@@ -1,0 +1,2157 @@
+{
+ "board": "TRREB",
+ "month": "September",
+ "year": 2026,
+ "released": "October 6, 2026",
+ "source": "TRREB Market Watch",
+ "areas": {
+  "All TRREB Areas": {
+   "name": "All TRREB Areas",
+   "sales": 5040,
+   "avg_price": 1006409,
+   "median_price": 860000,
+   "new_listings": 16500,
+   "snlr": 37.8,
+   "active_listings": 26131,
+   "months_inventory": 4.6,
+   "sp_lp": 98,
+   "dom": 34,
+   "pdom": 51,
+   "ytd_sales": 47115,
+   "ytd_avg_price": 1025266,
+   "ytd_median_price": 870000,
+   "detached": {
+    "sales": 2399,
+    "avg_price": 1292016,
+    "median_price": 1100000
+   },
+   "townhouse": {
+    "sales": 448,
+    "avg_price": 907849,
+    "median_price": 837000
+   },
+   "condo_apt": {
+    "sales": 1316,
+    "avg_price": 605257,
+    "median_price": 520000
+   },
+   "semi": {
+    "sales": 459,
+    "avg_price": 1015202,
+    "median_price": 900000
+   },
+   "hpi": {
+    "benchmark": 917600,
+    "yoy_pct": -4.65
+   }
+  },
+  "Halton Region": {
+   "name": "Halton Region",
+   "sales": 502,
+   "avg_price": 1139025,
+   "median_price": 982500,
+   "new_listings": 1733,
+   "snlr": 40.4,
+   "active_listings": 2625,
+   "months_inventory": 4.2,
+   "sp_lp": 96,
+   "dom": 33,
+   "pdom": 53,
+   "ytd_sales": 5307,
+   "ytd_avg_price": 1179275,
+   "ytd_median_price": 1003000,
+   "detached": {
+    "sales": 269,
+    "avg_price": 1428289,
+    "median_price": 1247500
+   },
+   "townhouse": {
+    "sales": 80,
+    "avg_price": 924897,
+    "median_price": 854500
+   },
+   "condo_apt": {
+    "sales": 66,
+    "avg_price": 638586,
+    "median_price": 505000
+   },
+   "semi": {
+    "sales": 21,
+    "avg_price": 939576,
+    "median_price": 915000
+   },
+   "hpi": {
+    "benchmark": 953100,
+    "yoy_pct": -3.38
+   }
+  },
+  "Burlington": {
+   "name": "Burlington",
+   "sales": 177,
+   "avg_price": 1033458,
+   "median_price": 880000,
+   "new_listings": 519,
+   "snlr": 46.1,
+   "active_listings": 761,
+   "months_inventory": 3.6,
+   "sp_lp": 97,
+   "dom": 34,
+   "pdom": 49,
+   "ytd_sales": 1837,
+   "ytd_avg_price": 1074449,
+   "ytd_median_price": 940000,
+   "detached": {
+    "sales": 84,
+    "avg_price": 1363803,
+    "median_price": 1219950
+   },
+   "townhouse": {
+    "sales": 17,
+    "avg_price": 823041,
+    "median_price": 840000
+   },
+   "condo_apt": {
+    "sales": 24,
+    "avg_price": 636131,
+    "median_price": 490000
+   },
+   "semi": {
+    "sales": 7,
+    "avg_price": 892714,
+    "median_price": 905000
+   },
+   "hpi": {
+    "benchmark": 840600,
+    "yoy_pct": -2.81
+   }
+  },
+  "Halton Hills": {
+   "name": "Halton Hills",
+   "sales": 45,
+   "avg_price": 1054940,
+   "median_price": 889000,
+   "new_listings": 174,
+   "snlr": 39.4,
+   "active_listings": 269,
+   "months_inventory": 4.1,
+   "sp_lp": 95,
+   "dom": 27,
+   "pdom": 50,
+   "ytd_sales": 464,
+   "ytd_avg_price": 982451,
+   "ytd_median_price": 885000,
+   "detached": {
+    "sales": 37,
+    "avg_price": 1134292,
+    "median_price": 965000
+   },
+   "townhouse": {
+    "sales": 3,
+    "avg_price": 853167,
+    "median_price": 850000
+   },
+   "condo_apt": {
+    "sales": 3,
+    "avg_price": 511167,
+    "median_price": 491500
+   },
+   "semi": {
+    "sales": 1,
+    "avg_price": 827500,
+    "median_price": 827500
+   },
+   "hpi": {
+    "benchmark": 963500,
+    "yoy_pct": -6.33
+   }
+  },
+  "Milton": {
+   "name": "Milton",
+   "sales": 118,
+   "avg_price": 1018973,
+   "median_price": 917500,
+   "new_listings": 341,
+   "snlr": 40.6,
+   "active_listings": 522,
+   "months_inventory": 3.8,
+   "sp_lp": 96,
+   "dom": 35,
+   "pdom": 56,
+   "ytd_sales": 1095,
+   "ytd_avg_price": 983115,
+   "ytd_median_price": 910000,
+   "detached": {
+    "sales": 63,
+    "avg_price": 1265806,
+    "median_price": 1100000
+   },
+   "townhouse": {
+    "sales": 33,
+    "avg_price": 785542,
+    "median_price": 789000
+   },
+   "condo_apt": {
+    "sales": 10,
+    "avg_price": 506400,
+    "median_price": 482500
+   },
+   "semi": {
+    "sales": 7,
+    "avg_price": 907157,
+    "median_price": 912000
+   },
+   "hpi": {
+    "benchmark": 861600,
+    "yoy_pct": -4.83
+   }
+  },
+  "Oakville": {
+   "name": "Oakville",
+   "sales": 162,
+   "avg_price": 1365169,
+   "median_price": 1211500,
+   "new_listings": 699,
+   "snlr": 36.5,
+   "active_listings": 1073,
+   "months_inventory": 4.9,
+   "sp_lp": 96,
+   "dom": 32,
+   "pdom": 56,
+   "ytd_sales": 1911,
+   "ytd_avg_price": 1440232,
+   "ytd_median_price": 1270000,
+   "detached": {
+    "sales": 85,
+    "avg_price": 1740421,
+    "median_price": 1546000
+   },
+   "townhouse": {
+    "sales": 27,
+    "avg_price": 1167320,
+    "median_price": 1069000
+   },
+   "condo_apt": {
+    "sales": 29,
+    "avg_price": 699379,
+    "median_price": 537500
+   },
+   "semi": {
+    "sales": 6,
+    "avg_price": 1050750,
+    "median_price": 987250
+   },
+   "hpi": {
+    "benchmark": 1128800,
+    "yoy_pct": -3.03
+   }
+  },
+  "Peel Region": {
+   "name": "Peel Region",
+   "sales": 936,
+   "avg_price": 906719,
+   "median_price": 855000,
+   "new_listings": 2661,
+   "snlr": 35.6,
+   "active_listings": 4631,
+   "months_inventory": 4.9,
+   "sp_lp": 97,
+   "dom": 35,
+   "pdom": 55,
+   "ytd_sales": 8293,
+   "ytd_avg_price": 934723,
+   "ytd_median_price": 859000,
+   "detached": {
+    "sales": 480,
+    "avg_price": 1132758,
+    "median_price": 1035000
+   },
+   "townhouse": {
+    "sales": 62,
+    "avg_price": 790027,
+    "median_price": 752500
+   },
+   "condo_apt": {
+    "sales": 157,
+    "avg_price": 482848,
+    "median_price": 430000
+   },
+   "semi": {
+    "sales": 136,
+    "avg_price": 829695,
+    "median_price": 830000
+   },
+   "hpi": {
+    "benchmark": 864300,
+    "yoy_pct": -4.76
+   }
+  },
+  "Brampton": {
+   "name": "Brampton",
+   "sales": 404,
+   "avg_price": 854322,
+   "median_price": 816750,
+   "new_listings": 1073,
+   "snlr": 35.3,
+   "active_listings": 1785,
+   "months_inventory": 4.7,
+   "sp_lp": 97,
+   "dom": 32,
+   "pdom": 53,
+   "ytd_sales": 3607,
+   "ytd_avg_price": 881984,
+   "ytd_median_price": 830000,
+   "detached": {
+    "sales": 234,
+    "avg_price": 1001613,
+    "median_price": 930000
+   },
+   "townhouse": {
+    "sales": 43,
+    "avg_price": 737900,
+    "median_price": 725000
+   },
+   "condo_apt": {
+    "sales": 35,
+    "avg_price": 422389,
+    "median_price": 422000
+   },
+   "semi": {
+    "sales": 60,
+    "avg_price": 778223,
+    "median_price": 783500
+   },
+   "hpi": {
+    "benchmark": 829200,
+    "yoy_pct": -5.63
+   }
+  },
+  "Caledon": {
+   "name": "Caledon",
+   "sales": 64,
+   "avg_price": 1070154,
+   "median_price": 962495,
+   "new_listings": 217,
+   "snlr": 31.9,
+   "active_listings": 438,
+   "months_inventory": 6.6,
+   "sp_lp": 95,
+   "dom": 41,
+   "pdom": 63,
+   "ytd_sales": 559,
+   "ytd_avg_price": 1143582,
+   "ytd_median_price": 1035000,
+   "detached": {
+    "sales": 50,
+    "avg_price": 1147898,
+    "median_price": 1022500
+   },
+   "townhouse": {
+    "sales": 6,
+    "avg_price": 751917,
+    "median_price": 781250
+   },
+   "semi": {
+    "sales": 4,
+    "avg_price": 873375,
+    "median_price": 874250
+   },
+   "hpi": {
+    "benchmark": 1059900,
+    "yoy_pct": -7.36
+   }
+  },
+  "Mississauga": {
+   "name": "Mississauga",
+   "sales": 468,
+   "avg_price": 929600,
+   "median_price": 868000,
+   "new_listings": 1371,
+   "snlr": 36.5,
+   "active_listings": 2408,
+   "months_inventory": 4.8,
+   "sp_lp": 97,
+   "dom": 36,
+   "pdom": 56,
+   "ytd_sales": 4127,
+   "ytd_avg_price": 952527,
+   "ytd_median_price": 868000,
+   "detached": {
+    "sales": 196,
+    "avg_price": 1285467,
+    "median_price": 1219000
+   },
+   "townhouse": {
+    "sales": 13,
+    "avg_price": 980037,
+    "median_price": 898000
+   },
+   "condo_apt": {
+    "sales": 122,
+    "avg_price": 500192,
+    "median_price": 432500
+   },
+   "semi": {
+    "sales": 72,
+    "avg_price": 870161,
+    "median_price": 865000
+   },
+   "hpi": {
+    "benchmark": 867500,
+    "yoy_pct": -3.8
+   }
+  },
+  "City of Toronto": {
+   "name": "City of Toronto",
+   "sales": 1937,
+   "avg_price": 1034320,
+   "median_price": 810000,
+   "new_listings": 6521,
+   "snlr": 38.5,
+   "active_listings": 9865,
+   "months_inventory": 4.6,
+   "sp_lp": 99,
+   "dom": 33,
+   "pdom": 45,
+   "ytd_sales": 17470,
+   "ytd_avg_price": 1041416,
+   "ytd_median_price": 818750,
+   "detached": {
+    "sales": 640,
+    "avg_price": 1562966,
+    "median_price": 1200000
+   },
+   "townhouse": {
+    "sales": 92,
+    "avg_price": 1104629,
+    "median_price": 1067500
+   },
+   "condo_apt": {
+    "sales": 884,
+    "avg_price": 640248,
+    "median_price": 535000
+   },
+   "semi": {
+    "sales": 211,
+    "avg_price": 1207884,
+    "median_price": 1091000
+   },
+   "hpi": {
+    "benchmark": 908200,
+    "yoy_pct": -3.84
+   }
+  },
+  "Toronto West": {
+   "name": "Toronto West",
+   "sales": 532,
+   "avg_price": 985920,
+   "median_price": 830000,
+   "new_listings": 1687,
+   "snlr": 39.8,
+   "active_listings": 2543,
+   "months_inventory": 4.4,
+   "sp_lp": 99,
+   "dom": 33,
+   "pdom": 48,
+   "ytd_sales": 4552,
+   "ytd_avg_price": 1004859,
+   "ytd_median_price": 860000,
+   "detached": {
+    "sales": 211,
+    "avg_price": 1418573,
+    "median_price": 1177653
+   },
+   "townhouse": {
+    "sales": 26,
+    "avg_price": 1036369,
+    "median_price": 1077500
+   },
+   "condo_apt": {
+    "sales": 191,
+    "avg_price": 560272,
+    "median_price": 505000
+   },
+   "semi": {
+    "sales": 71,
+    "avg_price": 986994,
+    "median_price": 895000
+   }
+  },
+  "Toronto Central": {
+   "name": "Toronto Central",
+   "sales": 924,
+   "avg_price": 1102955,
+   "median_price": 721000,
+   "new_listings": 3384,
+   "snlr": 36.4,
+   "active_listings": 5338,
+   "months_inventory": 5.1,
+   "sp_lp": 98,
+   "dom": 34,
+   "pdom": 45,
+   "ytd_sales": 8701,
+   "ytd_avg_price": 1105047,
+   "ytd_median_price": 735000,
+   "detached": {
+    "sales": 180,
+    "avg_price": 2351668,
+    "median_price": 1777500
+   },
+   "townhouse": {
+    "sales": 34,
+    "avg_price": 1370379,
+    "median_price": 1181500
+   },
+   "condo_apt": {
+    "sales": 593,
+    "avg_price": 683259,
+    "median_price": 565000
+   },
+   "semi": {
+    "sales": 68,
+    "avg_price": 1524723,
+    "median_price": 1374500
+   }
+  },
+  "Toronto East": {
+   "name": "Toronto East",
+   "sales": 481,
+   "avg_price": 956004,
+   "median_price": 880000,
+   "new_listings": 1450,
+   "snlr": 41.8,
+   "active_listings": 1984,
+   "months_inventory": 3.6,
+   "sp_lp": 101,
+   "dom": 29,
+   "pdom": 41,
+   "ytd_sales": 4217,
+   "ytd_avg_price": 949586,
+   "ytd_median_price": 870000,
+   "detached": {
+    "sales": 249,
+    "avg_price": 1115178,
+    "median_price": 945000
+   },
+   "townhouse": {
+    "sales": 32,
+    "avg_price": 877731,
+    "median_price": 769250
+   },
+   "condo_apt": {
+    "sales": 100,
+    "avg_price": 537948,
+    "median_price": 461250
+   },
+   "semi": {
+    "sales": 72,
+    "avg_price": 1126470,
+    "median_price": 1052500
+   }
+  },
+  "York Region": {
+   "name": "York Region",
+   "sales": 893,
+   "avg_price": 1136650,
+   "median_price": 1043000,
+   "new_listings": 3106,
+   "snlr": 35.8,
+   "active_listings": 5168,
+   "months_inventory": 5.0,
+   "sp_lp": 97,
+   "dom": 38,
+   "pdom": 56,
+   "ytd_sales": 8488,
+   "ytd_avg_price": 1153588,
+   "ytd_median_price": 1060000,
+   "detached": {
+    "sales": 479,
+    "avg_price": 1444505,
+    "median_price": 1325000
+   },
+   "townhouse": {
+    "sales": 115,
+    "avg_price": 967838,
+    "median_price": 930000
+   },
+   "condo_apt": {
+    "sales": 167,
+    "avg_price": 564236,
+    "median_price": 525000
+   },
+   "semi": {
+    "sales": 57,
+    "avg_price": 970547,
+    "median_price": 921000
+   },
+   "hpi": {
+    "benchmark": 1080400,
+    "yoy_pct": -6.5
+   }
+  },
+  "Aurora": {
+   "name": "Aurora",
+   "sales": 56,
+   "avg_price": 1165686,
+   "median_price": 1081500,
+   "new_listings": 185,
+   "snlr": 35.1,
+   "active_listings": 292,
+   "months_inventory": 4.9,
+   "sp_lp": 98,
+   "dom": 37,
+   "pdom": 56,
+   "ytd_sales": 493,
+   "ytd_avg_price": 1200477,
+   "ytd_median_price": 1105000,
+   "detached": {
+    "sales": 33,
+    "avg_price": 1375712,
+    "median_price": 1255000
+   },
+   "townhouse": {
+    "sales": 7,
+    "avg_price": 911555,
+    "median_price": 898888
+   },
+   "condo_apt": {
+    "sales": 5,
+    "avg_price": 640000,
+    "median_price": 685000
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 863333,
+    "median_price": 855000
+   },
+   "hpi": {
+    "benchmark": 1106800,
+    "yoy_pct": -6.77
+   }
+  },
+  "East Gwillimbury": {
+   "name": "East Gwillimbury",
+   "sales": 33,
+   "avg_price": 1090748,
+   "median_price": 980000,
+   "new_listings": 133,
+   "snlr": 32.9,
+   "active_listings": 222,
+   "months_inventory": 5.4,
+   "sp_lp": 98,
+   "dom": 38,
+   "pdom": 61,
+   "ytd_sales": 304,
+   "ytd_avg_price": 1066336,
+   "ytd_median_price": 1027500,
+   "detached": {
+    "sales": 25,
+    "avg_price": 1182268,
+    "median_price": 1150000
+   },
+   "townhouse": {
+    "sales": 6,
+    "avg_price": 833000,
+    "median_price": 882500
+   },
+   "condo_apt": {
+    "sales": 1,
+    "avg_price": 525000,
+    "median_price": 525000
+   },
+   "semi": {
+    "sales": 1,
+    "avg_price": 915000,
+    "median_price": 915000
+   },
+   "hpi": {
+    "benchmark": 1097500,
+    "yoy_pct": -9.49
+   }
+  },
+  "Georgina": {
+   "name": "Georgina",
+   "sales": 49,
+   "avg_price": 873859,
+   "median_price": 775000,
+   "new_listings": 229,
+   "snlr": 28.5,
+   "active_listings": 422,
+   "months_inventory": 6.5,
+   "sp_lp": 94,
+   "dom": 46,
+   "pdom": 70,
+   "ytd_sales": 449,
+   "ytd_avg_price": 838823,
+   "ytd_median_price": 782000,
+   "detached": {
+    "sales": 43,
+    "avg_price": 910386,
+    "median_price": 795000
+   },
+   "townhouse": {
+    "sales": 2,
+    "avg_price": 675000,
+    "median_price": 675000
+   },
+   "condo_apt": {
+    "sales": 2,
+    "avg_price": 451250,
+    "median_price": 451250
+   },
+   "semi": {
+    "sales": 1,
+    "avg_price": 750000,
+    "median_price": 750000
+   },
+   "hpi": {
+    "benchmark": 697600,
+    "yoy_pct": -10.25
+   }
+  },
+  "King": {
+   "name": "King",
+   "sales": 20,
+   "avg_price": 1875750,
+   "median_price": 1710000,
+   "new_listings": 111,
+   "snlr": 21.8,
+   "active_listings": 239,
+   "months_inventory": 11.4,
+   "sp_lp": 94,
+   "dom": 42,
+   "pdom": 55,
+   "ytd_sales": 161,
+   "ytd_avg_price": 1962295,
+   "ytd_median_price": 1720000,
+   "detached": {
+    "sales": 16,
+    "avg_price": 2131250,
+    "median_price": 1812500
+   },
+   "townhouse": {
+    "sales": 2,
+    "avg_price": 1195000,
+    "median_price": 1195000
+   },
+   "condo_apt": {
+    "sales": 2,
+    "avg_price": 512500,
+    "median_price": 512500
+   },
+   "hpi": {
+    "benchmark": 1529300,
+    "yoy_pct": -8.03
+   }
+  },
+  "Markham": {
+   "name": "Markham",
+   "sales": 245,
+   "avg_price": 1125353,
+   "median_price": 1051000,
+   "new_listings": 729,
+   "snlr": 40.5,
+   "active_listings": 1122,
+   "months_inventory": 4.1,
+   "sp_lp": 98,
+   "dom": 34,
+   "pdom": 50,
+   "ytd_sales": 2293,
+   "ytd_avg_price": 1146576,
+   "ytd_median_price": 1085000,
+   "detached": {
+    "sales": 108,
+    "avg_price": 1534139,
+    "median_price": 1381500
+   },
+   "townhouse": {
+    "sales": 30,
+    "avg_price": 977959,
+    "median_price": 918490
+   },
+   "condo_apt": {
+    "sales": 55,
+    "avg_price": 574612,
+    "median_price": 535000
+   },
+   "semi": {
+    "sales": 18,
+    "avg_price": 1019322,
+    "median_price": 999000
+   },
+   "hpi": {
+    "benchmark": 1052500,
+    "yoy_pct": -6.02
+   }
+  },
+  "Newmarket": {
+   "name": "Newmarket",
+   "sales": 64,
+   "avg_price": 915986,
+   "median_price": 872500,
+   "new_listings": 234,
+   "snlr": 37.2,
+   "active_listings": 331,
+   "months_inventory": 4.2,
+   "sp_lp": 97,
+   "dom": 33,
+   "pdom": 54,
+   "ytd_sales": 662,
+   "ytd_avg_price": 996625,
+   "ytd_median_price": 941500,
+   "detached": {
+    "sales": 36,
+    "avg_price": 1055125,
+    "median_price": 1046500
+   },
+   "townhouse": {
+    "sales": 9,
+    "avg_price": 778889,
+    "median_price": 746000
+   },
+   "condo_apt": {
+    "sales": 5,
+    "avg_price": 535120,
+    "median_price": 549000
+   },
+   "semi": {
+    "sales": 8,
+    "avg_price": 833750,
+    "median_price": 835000
+   },
+   "hpi": {
+    "benchmark": 959500,
+    "yoy_pct": -9.03
+   }
+  },
+  "Richmond Hill": {
+   "name": "Richmond Hill",
+   "sales": 172,
+   "avg_price": 1189203,
+   "median_price": 1079000,
+   "new_listings": 584,
+   "snlr": 33.3,
+   "active_listings": 974,
+   "months_inventory": 5.6,
+   "sp_lp": 98,
+   "dom": 36,
+   "pdom": 56,
+   "ytd_sales": 1524,
+   "ytd_avg_price": 1211493,
+   "ytd_median_price": 1105000,
+   "detached": {
+    "sales": 84,
+    "avg_price": 1580643,
+    "median_price": 1438500
+   },
+   "townhouse": {
+    "sales": 31,
+    "avg_price": 1068119,
+    "median_price": 1020000
+   },
+   "condo_apt": {
+    "sales": 34,
+    "avg_price": 574564,
+    "median_price": 529250
+   },
+   "semi": {
+    "sales": 8,
+    "avg_price": 1044875,
+    "median_price": 1000000
+   },
+   "hpi": {
+    "benchmark": 1157700,
+    "yoy_pct": -6.33
+   }
+  },
+  "Stouffville": {
+   "name": "Stouffville",
+   "sales": 41,
+   "avg_price": 1139770,
+   "median_price": 1050000,
+   "new_listings": 166,
+   "snlr": 36.3,
+   "active_listings": 299,
+   "months_inventory": 5.2,
+   "sp_lp": 97,
+   "dom": 35,
+   "pdom": 50,
+   "ytd_sales": 396,
+   "ytd_avg_price": 1205598,
+   "ytd_median_price": 1060000,
+   "detached": {
+    "sales": 26,
+    "avg_price": 1329027,
+    "median_price": 1190000
+   },
+   "townhouse": {
+    "sales": 7,
+    "avg_price": 838857,
+    "median_price": 806000
+   },
+   "condo_apt": {
+    "sales": 1,
+    "avg_price": 725000,
+    "median_price": 725000
+   },
+   "semi": {
+    "sales": 5,
+    "avg_price": 873778,
+    "median_price": 880000
+   },
+   "hpi": {
+    "benchmark": 1153200,
+    "yoy_pct": -6.26
+   }
+  },
+  "Vaughan": {
+   "name": "Vaughan",
+   "sales": 213,
+   "avg_price": 1163441,
+   "median_price": 1080000,
+   "new_listings": 735,
+   "snlr": 37.2,
+   "active_listings": 1267,
+   "months_inventory": 4.9,
+   "sp_lp": 97,
+   "dom": 42,
+   "pdom": 61,
+   "ytd_sales": 2206,
+   "ytd_avg_price": 1165231,
+   "ytd_median_price": 1090000,
+   "detached": {
+    "sales": 108,
+    "avg_price": 1599218,
+    "median_price": 1442500
+   },
+   "townhouse": {
+    "sales": 21,
+    "avg_price": 992857,
+    "median_price": 965000
+   },
+   "condo_apt": {
+    "sales": 62,
+    "avg_price": 548958,
+    "median_price": 510000
+   },
+   "semi": {
+    "sales": 13,
+    "avg_price": 1024654,
+    "median_price": 1000000
+   },
+   "hpi": {
+    "benchmark": 1119400,
+    "yoy_pct": -5.21
+   }
+  },
+  "Durham Region": {
+   "name": "Durham Region",
+   "sales": 552,
+   "avg_price": 828141,
+   "median_price": 770000,
+   "new_listings": 1834,
+   "snlr": 41.1,
+   "active_listings": 2622,
+   "months_inventory": 3.5,
+   "sp_lp": 98,
+   "dom": 30,
+   "pdom": 48,
+   "ytd_sales": 5720,
+   "ytd_avg_price": 838406,
+   "ytd_median_price": 790000,
+   "detached": {
+    "sales": 367,
+    "avg_price": 926218,
+    "median_price": 860000
+   },
+   "townhouse": {
+    "sales": 72,
+    "avg_price": 739889,
+    "median_price": 728750
+   },
+   "condo_apt": {
+    "sales": 38,
+    "avg_price": 440829,
+    "median_price": 427500
+   },
+   "semi": {
+    "sales": 27,
+    "avg_price": 677815,
+    "median_price": 662000
+   },
+   "hpi": {
+    "benchmark": 805600,
+    "yoy_pct": -5.2
+   }
+  },
+  "Ajax": {
+   "name": "Ajax",
+   "sales": 77,
+   "avg_price": 828835,
+   "median_price": 750000,
+   "new_listings": 229,
+   "snlr": 44.8,
+   "active_listings": 312,
+   "months_inventory": 3.0,
+   "sp_lp": 99,
+   "dom": 25,
+   "pdom": 37,
+   "ytd_sales": 788,
+   "ytd_avg_price": 866666,
+   "ytd_median_price": 835000,
+   "detached": {
+    "sales": 51,
+    "avg_price": 919504,
+    "median_price": 835000
+   },
+   "townhouse": {
+    "sales": 11,
+    "avg_price": 731636,
+    "median_price": 750000
+   },
+   "condo_apt": {
+    "sales": 6,
+    "avg_price": 444583,
+    "median_price": 440000
+   },
+   "semi": {
+    "sales": 4,
+    "avg_price": 738750,
+    "median_price": 740000
+   },
+   "hpi": {
+    "benchmark": 846900,
+    "yoy_pct": -4.14
+   }
+  },
+  "Brock": {
+   "name": "Brock",
+   "sales": 8,
+   "avg_price": 617600,
+   "median_price": 577500,
+   "new_listings": 55,
+   "snlr": 30.4,
+   "active_listings": 108,
+   "months_inventory": 6.8,
+   "sp_lp": 98,
+   "dom": 27,
+   "pdom": 52,
+   "ytd_sales": 101,
+   "ytd_avg_price": 690596,
+   "ytd_median_price": 662000,
+   "detached": {
+    "sales": 7,
+    "avg_price": 626543,
+    "median_price": 600000
+   },
+   "hpi": {
+    "benchmark": 638700,
+    "yoy_pct": -10.48
+   }
+  },
+  "Clarington": {
+   "name": "Clarington",
+   "sales": 113,
+   "avg_price": 781521,
+   "median_price": 770000,
+   "new_listings": 362,
+   "snlr": 41.5,
+   "active_listings": 457,
+   "months_inventory": 3.2,
+   "sp_lp": 99,
+   "dom": 23,
+   "pdom": 38,
+   "ytd_sales": 1003,
+   "ytd_avg_price": 782786,
+   "ytd_median_price": 742500,
+   "detached": {
+    "sales": 76,
+    "avg_price": 872156,
+    "median_price": 837500
+   },
+   "townhouse": {
+    "sales": 15,
+    "avg_price": 646867,
+    "median_price": 625000
+   },
+   "condo_apt": {
+    "sales": 9,
+    "avg_price": 432222,
+    "median_price": 430000
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 661333,
+    "median_price": 662000
+   },
+   "hpi": {
+    "benchmark": 738900,
+    "yoy_pct": -5.23
+   }
+  },
+  "Oshawa": {
+   "name": "Oshawa",
+   "sales": 125,
+   "avg_price": 679861,
+   "median_price": 653000,
+   "new_listings": 448,
+   "snlr": 39.2,
+   "active_listings": 660,
+   "months_inventory": 3.6,
+   "sp_lp": 98,
+   "dom": 34,
+   "pdom": 50,
+   "ytd_sales": 1377,
+   "ytd_avg_price": 703003,
+   "ytd_median_price": 670000,
+   "detached": {
+    "sales": 89,
+    "avg_price": 748346,
+    "median_price": 690000
+   },
+   "townhouse": {
+    "sales": 6,
+    "avg_price": 656250,
+    "median_price": 668750
+   },
+   "condo_apt": {
+    "sales": 7,
+    "avg_price": 301786,
+    "median_price": 300000
+   },
+   "semi": {
+    "sales": 11,
+    "avg_price": 590591,
+    "median_price": 590000
+   },
+   "hpi": {
+    "benchmark": 699700,
+    "yoy_pct": -6.11
+   }
+  },
+  "Pickering": {
+   "name": "Pickering",
+   "sales": 92,
+   "avg_price": 893842,
+   "median_price": 817500,
+   "new_listings": 277,
+   "snlr": 40.9,
+   "active_listings": 411,
+   "months_inventory": 3.7,
+   "sp_lp": 98,
+   "dom": 33,
+   "pdom": 50,
+   "ytd_sales": 946,
+   "ytd_avg_price": 920590,
+   "ytd_median_price": 855975,
+   "detached": {
+    "sales": 50,
+    "avg_price": 1080698,
+    "median_price": 1035000
+   },
+   "townhouse": {
+    "sales": 15,
+    "avg_price": 769301,
+    "median_price": 755000
+   },
+   "condo_apt": {
+    "sales": 7,
+    "avg_price": 491143,
+    "median_price": 498000
+   },
+   "semi": {
+    "sales": 6,
+    "avg_price": 751167,
+    "median_price": 737500
+   },
+   "hpi": {
+    "benchmark": 866800,
+    "yoy_pct": -3.74
+   }
+  },
+  "Scugog": {
+   "name": "Scugog",
+   "sales": 23,
+   "avg_price": 1002618,
+   "median_price": 975000,
+   "new_listings": 80,
+   "snlr": 35.1,
+   "active_listings": 139,
+   "months_inventory": 5.2,
+   "sp_lp": 96,
+   "dom": 60,
+   "pdom": 74,
+   "ytd_sales": 190,
+   "ytd_avg_price": 938215,
+   "ytd_median_price": 870000,
+   "detached": {
+    "sales": 22,
+    "avg_price": 1015124,
+    "median_price": 980665
+   },
+   "townhouse": {
+    "sales": 1,
+    "avg_price": 727500,
+    "median_price": 727500
+   },
+   "hpi": {
+    "benchmark": 877800,
+    "yoy_pct": -6.05
+   }
+  },
+  "Uxbridge": {
+   "name": "Uxbridge",
+   "sales": 18,
+   "avg_price": 1391022,
+   "median_price": 1138250,
+   "new_listings": 65,
+   "snlr": 36.1,
+   "active_listings": 107,
+   "months_inventory": 5.3,
+   "sp_lp": 94,
+   "dom": 44,
+   "pdom": 88,
+   "ytd_sales": 175,
+   "ytd_avg_price": 1152887,
+   "ytd_median_price": 992500,
+   "detached": {
+    "sales": 15,
+    "avg_price": 1510093,
+    "median_price": 1169000
+   },
+   "townhouse": {
+    "sales": 2,
+    "avg_price": 995000,
+    "median_price": 995000
+   },
+   "condo_apt": {
+    "sales": 1,
+    "avg_price": 397000,
+    "median_price": 397000
+   },
+   "hpi": {
+    "benchmark": 1017400,
+    "yoy_pct": -10.95
+   }
+  },
+  "Whitby": {
+   "name": "Whitby",
+   "sales": 96,
+   "avg_price": 882772,
+   "median_price": 850000,
+   "new_listings": 318,
+   "snlr": 44.6,
+   "active_listings": 428,
+   "months_inventory": 2.9,
+   "sp_lp": 99,
+   "dom": 24,
+   "pdom": 47,
+   "ytd_sales": 1140,
+   "ytd_avg_price": 911347,
+   "ytd_median_price": 866750,
+   "detached": {
+    "sales": 57,
+    "avg_price": 995368,
+    "median_price": 945000
+   },
+   "townhouse": {
+    "sales": 22,
+    "avg_price": 787568,
+    "median_price": 782500
+   },
+   "condo_apt": {
+    "sales": 8,
+    "avg_price": 530813,
+    "median_price": 522500
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 786167,
+    "median_price": 800000
+   },
+   "hpi": {
+    "benchmark": 897200,
+    "yoy_pct": -5.55
+   }
+  },
+  "Dufferin County": {
+   "name": "Dufferin County",
+   "sales": 33,
+   "avg_price": 746322,
+   "median_price": 740000,
+   "new_listings": 79,
+   "snlr": 40.6,
+   "active_listings": 140,
+   "months_inventory": 4.6,
+   "sp_lp": 97,
+   "dom": 29,
+   "pdom": 51,
+   "ytd_sales": 268,
+   "ytd_avg_price": 748911,
+   "ytd_median_price": 725000,
+   "detached": {
+    "sales": 21,
+    "avg_price": 830733,
+    "median_price": 820000
+   },
+   "townhouse": {
+    "sales": 6,
+    "avg_price": 664833,
+    "median_price": 670000
+   },
+   "condo_apt": {
+    "sales": 2,
+    "avg_price": 298500,
+    "median_price": 298500
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 675745,
+    "median_price": 665000
+   },
+   "hpi": {
+    "benchmark": 715700,
+    "yoy_pct": -2.6
+   }
+  },
+  "Orangeville": {
+   "name": "Orangeville",
+   "sales": 33,
+   "avg_price": 746322,
+   "median_price": 740000,
+   "new_listings": 79,
+   "snlr": 40.6,
+   "active_listings": 140,
+   "months_inventory": 4.6,
+   "sp_lp": 97,
+   "dom": 29,
+   "pdom": 51,
+   "ytd_sales": 268,
+   "ytd_avg_price": 748911,
+   "ytd_median_price": 725000,
+   "detached": {
+    "sales": 21,
+    "avg_price": 830733,
+    "median_price": 820000
+   },
+   "townhouse": {
+    "sales": 6,
+    "avg_price": 664833,
+    "median_price": 670000
+   },
+   "condo_apt": {
+    "sales": 2,
+    "avg_price": 298500,
+    "median_price": 298500
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 675745,
+    "median_price": 665000
+   },
+   "hpi": {
+    "benchmark": 715700,
+    "yoy_pct": -2.6
+   }
+  },
+  "Simcoe County": {
+   "name": "Simcoe County",
+   "sales": 187,
+   "avg_price": 810453,
+   "median_price": 762500,
+   "new_listings": 566,
+   "snlr": 33.8,
+   "active_listings": 1080,
+   "months_inventory": 5.8,
+   "sp_lp": 97,
+   "dom": 44,
+   "pdom": 63,
+   "ytd_sales": 1569,
+   "ytd_avg_price": 837325,
+   "ytd_median_price": 790000,
+   "detached": {
+    "sales": 143,
+    "avg_price": 853342,
+    "median_price": 805000
+   },
+   "townhouse": {
+    "sales": 21,
+    "avg_price": 645450,
+    "median_price": 595000
+   },
+   "condo_apt": {
+    "sales": 2,
+    "avg_price": 504500,
+    "median_price": 504500
+   },
+   "semi": {
+    "sales": 4,
+    "avg_price": 723750,
+    "median_price": 702500
+   },
+   "hpi": {
+    "benchmark": 762300,
+    "yoy_pct": -7.21
+   }
+  },
+  "Adjala-Tosoron\u0000o": {
+   "name": "Adjala-Tosoron\u0000o",
+   "sales": 8,
+   "avg_price": 928938,
+   "median_price": 912000,
+   "new_listings": 49,
+   "snlr": 28.3,
+   "active_listings": 103,
+   "months_inventory": 8.6,
+   "sp_lp": 97,
+   "dom": 36,
+   "pdom": 70,
+   "ytd_sales": 88,
+   "ytd_avg_price": 1033008,
+   "ytd_median_price": 972000,
+   "detached": {
+    "sales": 8,
+    "avg_price": 928938,
+    "median_price": 912000
+   },
+   "hpi": {
+    "benchmark": 958700,
+    "yoy_pct": -6.53
+   }
+  },
+  "Bradford": {
+   "name": "Bradford",
+   "sales": 44,
+   "avg_price": 913635,
+   "median_price": 895000,
+   "new_listings": 99,
+   "snlr": 41.6,
+   "active_listings": 177,
+   "months_inventory": 4.4,
+   "sp_lp": 98,
+   "dom": 35,
+   "pdom": 51,
+   "ytd_sales": 355,
+   "ytd_avg_price": 926842,
+   "ytd_median_price": 880000,
+   "detached": {
+    "sales": 33,
+    "avg_price": 974489,
+    "median_price": 930000
+   },
+   "townhouse": {
+    "sales": 5,
+    "avg_price": 734000,
+    "median_price": 717500
+   },
+   "semi": {
+    "sales": 1,
+    "avg_price": 900000,
+    "median_price": 900000
+   },
+   "hpi": {
+    "benchmark": 946800,
+    "yoy_pct": -9.1
+   }
+  },
+  "Essa": {
+   "name": "Essa",
+   "sales": 25,
+   "avg_price": 738600,
+   "median_price": 665000,
+   "new_listings": 78,
+   "snlr": 35.7,
+   "active_listings": 136,
+   "months_inventory": 4.9,
+   "sp_lp": 95,
+   "dom": 43,
+   "pdom": 59,
+   "ytd_sales": 224,
+   "ytd_avg_price": 798878,
+   "ytd_median_price": 725000,
+   "detached": {
+    "sales": 18,
+    "avg_price": 788444,
+    "median_price": 700000
+   },
+   "townhouse": {
+    "sales": 4,
+    "avg_price": 547750,
+    "median_price": 563000
+   },
+   "hpi": {
+    "benchmark": 697700,
+    "yoy_pct": -5.77
+   }
+  },
+  "Innisfil": {
+   "name": "Innisfil",
+   "sales": 56,
+   "avg_price": 747652,
+   "median_price": 707500,
+   "new_listings": 211,
+   "snlr": 27.1,
+   "active_listings": 413,
+   "months_inventory": 7.3,
+   "sp_lp": 97,
+   "dom": 44,
+   "pdom": 68,
+   "ytd_sales": 471,
+   "ytd_avg_price": 793343,
+   "ytd_median_price": 762500,
+   "detached": {
+    "sales": 45,
+    "avg_price": 777023,
+    "median_price": 730000
+   },
+   "townhouse": {
+    "sales": 10,
+    "avg_price": 640346,
+    "median_price": 553000
+   },
+   "condo_apt": {
+    "sales": 1,
+    "avg_price": 499000,
+    "median_price": 499000
+   },
+   "hpi": {
+    "benchmark": 651800,
+    "yoy_pct": -8.25
+   }
+  },
+  "New Tecumseth": {
+   "name": "New Tecumseth",
+   "sales": 54,
+   "avg_price": 807218,
+   "median_price": 767500,
+   "new_listings": 129,
+   "snlr": 39.0,
+   "active_listings": 251,
+   "months_inventory": 5.2,
+   "sp_lp": 96,
+   "dom": 53,
+   "pdom": 69,
+   "ytd_sales": 431,
+   "ytd_avg_price": 791685,
+   "ytd_median_price": 750000,
+   "detached": {
+    "sales": 39,
+    "avg_price": 853341,
+    "median_price": 810000
+   },
+   "townhouse": {
+    "sales": 2,
+    "avg_price": 645000,
+    "median_price": 645000
+   },
+   "condo_apt": {
+    "sales": 1,
+    "avg_price": 510000,
+    "median_price": 510000
+   },
+   "semi": {
+    "sales": 3,
+    "avg_price": 665000,
+    "median_price": 655000
+   },
+   "hpi": {
+    "benchmark": 748700,
+    "yoy_pct": -6.74
+   }
+  },
+  "Toronto W01": {
+   "name": "Toronto W01",
+   "sales": 34,
+   "avg_price": 1200544,
+   "median_price": 1065500,
+   "new_listings": 120,
+   "snlr": 40.9,
+   "active_listings": 167,
+   "months_inventory": 4.0,
+   "sp_lp": 104,
+   "dom": 26,
+   "pdom": 39,
+   "hpi": {
+    "benchmark": 976900,
+    "yoy_pct": -3.71
+   }
+  },
+  "Toronto W02": {
+   "name": "Toronto W02",
+   "sales": 60,
+   "avg_price": 1311978,
+   "median_price": 1208000,
+   "new_listings": 177,
+   "snlr": 47.9,
+   "active_listings": 188,
+   "months_inventory": 2.7,
+   "sp_lp": 103,
+   "dom": 18,
+   "pdom": 30,
+   "hpi": {
+    "benchmark": 1147600,
+    "yoy_pct": -1.64
+   }
+  },
+  "Toronto W03": {
+   "name": "Toronto W03",
+   "sales": 42,
+   "avg_price": 839905,
+   "median_price": 821500,
+   "new_listings": 117,
+   "snlr": 44.0,
+   "active_listings": 155,
+   "months_inventory": 3.4,
+   "sp_lp": 100,
+   "dom": 36,
+   "pdom": 42,
+   "hpi": {
+    "benchmark": 849500,
+    "yoy_pct": -4.32
+   }
+  },
+  "Toronto W04": {
+   "name": "Toronto W04",
+   "sales": 54,
+   "avg_price": 677004,
+   "median_price": 616250,
+   "new_listings": 161,
+   "snlr": 36.0,
+   "active_listings": 286,
+   "months_inventory": 5.5,
+   "sp_lp": 98,
+   "dom": 42,
+   "pdom": 58,
+   "hpi": {
+    "benchmark": 782300,
+    "yoy_pct": -4.5
+   }
+  },
+  "Toronto W05": {
+   "name": "Toronto W05",
+   "sales": 67,
+   "avg_price": 743631,
+   "median_price": 810000,
+   "new_listings": 215,
+   "snlr": 36.6,
+   "active_listings": 408,
+   "months_inventory": 5.6,
+   "sp_lp": 98,
+   "dom": 39,
+   "pdom": 57,
+   "hpi": {
+    "benchmark": 728800,
+    "yoy_pct": -6.25
+   }
+  },
+  "Toronto W06": {
+   "name": "Toronto W06",
+   "sales": 82,
+   "avg_price": 891517,
+   "median_price": 756250,
+   "new_listings": 277,
+   "snlr": 37.8,
+   "active_listings": 414,
+   "months_inventory": 4.6,
+   "sp_lp": 98,
+   "dom": 35,
+   "pdom": 50,
+   "hpi": {
+    "benchmark": 832100,
+    "yoy_pct": 1.24
+   }
+  },
+  "Toronto W07": {
+   "name": "Toronto W07",
+   "sales": 23,
+   "avg_price": 1543978,
+   "median_price": 1530000,
+   "new_listings": 82,
+   "snlr": 39.5,
+   "active_listings": 88,
+   "months_inventory": 3.9,
+   "sp_lp": 99,
+   "dom": 16,
+   "pdom": 44,
+   "hpi": {
+    "benchmark": 1257900,
+    "yoy_pct": 2.45
+   }
+  },
+  "Toronto W08": {
+   "name": "Toronto W08",
+   "sales": 110,
+   "avg_price": 1186441,
+   "median_price": 807500,
+   "new_listings": 360,
+   "snlr": 40.9,
+   "active_listings": 496,
+   "months_inventory": 4.2,
+   "sp_lp": 96,
+   "dom": 30,
+   "pdom": 43,
+   "hpi": {
+    "benchmark": 994800,
+    "yoy_pct": 0.12
+   }
+  },
+  "Toronto W09": {
+   "name": "Toronto W09",
+   "sales": 20,
+   "avg_price": 822940,
+   "median_price": 887500,
+   "new_listings": 82,
+   "snlr": 41.2,
+   "active_listings": 135,
+   "months_inventory": 4.3,
+   "sp_lp": 98,
+   "dom": 43,
+   "pdom": 57,
+   "hpi": {
+    "benchmark": 922600,
+    "yoy_pct": -0.79
+   }
+  },
+  "Toronto W10": {
+   "name": "Toronto W10",
+   "sales": 40,
+   "avg_price": 693288,
+   "median_price": 757500,
+   "new_listings": 96,
+   "snlr": 36.4,
+   "active_listings": 206,
+   "months_inventory": 5.3,
+   "sp_lp": 97,
+   "dom": 48,
+   "pdom": 72,
+   "hpi": {
+    "benchmark": 676300,
+    "yoy_pct": -6.98
+   }
+  },
+  "Toronto C01": {
+   "name": "Toronto C01",
+   "sales": 241,
+   "avg_price": 804651,
+   "median_price": 635000,
+   "new_listings": 827,
+   "snlr": 37.7,
+   "active_listings": 1322,
+   "months_inventory": 4.9,
+   "sp_lp": 99,
+   "dom": 35,
+   "pdom": 48,
+   "hpi": {
+    "benchmark": 645400,
+    "yoy_pct": -5.87
+   }
+  },
+  "Toronto C02": {
+   "name": "Toronto C02",
+   "sales": 58,
+   "avg_price": 1773011,
+   "median_price": 1472500,
+   "new_listings": 248,
+   "snlr": 35.3,
+   "active_listings": 358,
+   "months_inventory": 5.7,
+   "sp_lp": 98,
+   "dom": 38,
+   "pdom": 49,
+   "hpi": {
+    "benchmark": 1295900,
+    "yoy_pct": -0.92
+   }
+  },
+  "Toronto C03": {
+   "name": "Toronto C03",
+   "sales": 40,
+   "avg_price": 1774707,
+   "median_price": 1137500,
+   "new_listings": 176,
+   "snlr": 37.8,
+   "active_listings": 233,
+   "months_inventory": 4.3,
+   "sp_lp": 97,
+   "dom": 22,
+   "pdom": 31,
+   "hpi": {
+    "benchmark": 1387600,
+    "yoy_pct": -5.38
+   }
+  },
+  "Toronto C04": {
+   "name": "Toronto C04",
+   "sales": 54,
+   "avg_price": 2176506,
+   "median_price": 1984000,
+   "new_listings": 207,
+   "snlr": 39.1,
+   "active_listings": 271,
+   "months_inventory": 4.0,
+   "sp_lp": 97,
+   "dom": 27,
+   "pdom": 36,
+   "hpi": {
+    "benchmark": 1862100,
+    "yoy_pct": -2.33
+   }
+  },
+  "Toronto C06": {
+   "name": "Toronto C06",
+   "sales": 19,
+   "avg_price": 720123,
+   "median_price": 493000,
+   "new_listings": 49,
+   "snlr": 36.7,
+   "active_listings": 111,
+   "months_inventory": 5.3,
+   "sp_lp": 98,
+   "dom": 42,
+   "pdom": 57,
+   "hpi": {
+    "benchmark": 909000,
+    "yoy_pct": -11.27
+   }
+  },
+  "Toronto C07": {
+   "name": "Toronto C07",
+   "sales": 59,
+   "avg_price": 954164,
+   "median_price": 645000,
+   "new_listings": 195,
+   "snlr": 34.5,
+   "active_listings": 335,
+   "months_inventory": 5.8,
+   "sp_lp": 100,
+   "dom": 35,
+   "pdom": 53,
+   "hpi": {
+    "benchmark": 975500,
+    "yoy_pct": -4.61
+   }
+  },
+  "Toronto C08": {
+   "name": "Toronto C08",
+   "sales": 146,
+   "avg_price": 646347,
+   "median_price": 562500,
+   "new_listings": 494,
+   "snlr": 32.9,
+   "active_listings": 846,
+   "months_inventory": 5.9,
+   "sp_lp": 97,
+   "dom": 40,
+   "pdom": 50,
+   "hpi": {
+    "benchmark": 546800,
+    "yoy_pct": -7.49
+   }
+  },
+  "Toronto C09": {
+   "name": "Toronto C09",
+   "sales": 21,
+   "avg_price": 2728952,
+   "median_price": 895000,
+   "new_listings": 99,
+   "snlr": 37.1,
+   "active_listings": 123,
+   "months_inventory": 5.0,
+   "sp_lp": 94,
+   "dom": 35,
+   "pdom": 39,
+   "hpi": {
+    "benchmark": 1858800,
+    "yoy_pct": -5.16
+   }
+  },
+  "Toronto C10": {
+   "name": "Toronto C10",
+   "sales": 54,
+   "avg_price": 1114261,
+   "median_price": 1017750,
+   "new_listings": 192,
+   "snlr": 42.0,
+   "active_listings": 243,
+   "months_inventory": 3.7,
+   "sp_lp": 101,
+   "dom": 26,
+   "pdom": 33,
+   "hpi": {
+    "benchmark": 928600,
+    "yoy_pct": -0.78
+   }
+  },
+  "Toronto C11": {
+   "name": "Toronto C11",
+   "sales": 27,
+   "avg_price": 993370,
+   "median_price": 640000,
+   "new_listings": 97,
+   "snlr": 41.3,
+   "active_listings": 131,
+   "months_inventory": 3.9,
+   "sp_lp": 100,
+   "dom": 23,
+   "pdom": 33,
+   "hpi": {
+    "benchmark": 1142800,
+    "yoy_pct": -2.39
+   }
+  },
+  "Toronto C12": {
+   "name": "Toronto C12",
+   "sales": 17,
+   "avg_price": 2779588,
+   "median_price": 2410000,
+   "new_listings": 104,
+   "snlr": 28.6,
+   "active_listings": 195,
+   "months_inventory": 9.0,
+   "sp_lp": 96,
+   "dom": 36,
+   "pdom": 54,
+   "hpi": {
+    "benchmark": 2267400,
+    "yoy_pct": -4.83
+   }
+  },
+  "Toronto C13": {
+   "name": "Toronto C13",
+   "sales": 39,
+   "avg_price": 1085346,
+   "median_price": 875000,
+   "new_listings": 167,
+   "snlr": 37.6,
+   "active_listings": 279,
+   "months_inventory": 4.9,
+   "sp_lp": 97,
+   "dom": 35,
+   "pdom": 41,
+   "hpi": {
+    "benchmark": 987400,
+    "yoy_pct": -6.83
+   }
+  },
+  "Toronto C14": {
+   "name": "Toronto C14",
+   "sales": 69,
+   "avg_price": 981762,
+   "median_price": 605000,
+   "new_listings": 230,
+   "snlr": 33.6,
+   "active_listings": 399,
+   "months_inventory": 5.8,
+   "sp_lp": 96,
+   "dom": 38,
+   "pdom": 50,
+   "hpi": {
+    "benchmark": 878400,
+    "yoy_pct": -3.61
+   }
+  },
+  "Toronto C15": {
+   "name": "Toronto C15",
+   "sales": 80,
+   "avg_price": 848608,
+   "median_price": 640000,
+   "new_listings": 299,
+   "snlr": 38.5,
+   "active_listings": 492,
+   "months_inventory": 4.7,
+   "sp_lp": 96,
+   "dom": 32,
+   "pdom": 40,
+   "hpi": {
+    "benchmark": 761500,
+    "yoy_pct": -5.21
+   }
+  },
+  "Toronto E01": {
+   "name": "Toronto E01",
+   "sales": 64,
+   "avg_price": 1223544,
+   "median_price": 1221500,
+   "new_listings": 166,
+   "snlr": 48.2,
+   "active_listings": 160,
+   "months_inventory": 2.4,
+   "sp_lp": 109,
+   "dom": 18,
+   "pdom": 25,
+   "hpi": {
+    "benchmark": 1032000,
+    "yoy_pct": -4.26
+   }
+  },
+  "Toronto E02": {
+   "name": "Toronto E02",
+   "sales": 41,
+   "avg_price": 1395051,
+   "median_price": 1275000,
+   "new_listings": 151,
+   "snlr": 47.7,
+   "active_listings": 142,
+   "months_inventory": 2.3,
+   "sp_lp": 105,
+   "dom": 12,
+   "pdom": 22,
+   "hpi": {
+    "benchmark": 1248400,
+    "yoy_pct": -2.65
+   }
+  },
+  "Toronto E03": {
+   "name": "Toronto E03",
+   "sales": 66,
+   "avg_price": 1122091,
+   "median_price": 1029750,
+   "new_listings": 155,
+   "snlr": 45.9,
+   "active_listings": 164,
+   "months_inventory": 2.7,
+   "sp_lp": 100,
+   "dom": 27,
+   "pdom": 38,
+   "hpi": {
+    "benchmark": 1016900,
+    "yoy_pct": -5.82
+   }
+  },
+  "Toronto E04": {
+   "name": "Toronto E04",
+   "sales": 52,
+   "avg_price": 781534,
+   "median_price": 812500,
+   "new_listings": 182,
+   "snlr": 41.3,
+   "active_listings": 239,
+   "months_inventory": 3.7,
+   "sp_lp": 99,
+   "dom": 29,
+   "pdom": 47,
+   "hpi": {
+    "benchmark": 706800,
+    "yoy_pct": -8.81
+   }
+  },
+  "Toronto E05": {
+   "name": "Toronto E05",
+   "sales": 39,
+   "avg_price": 788353,
+   "median_price": 738000,
+   "new_listings": 125,
+   "snlr": 42.7,
+   "active_listings": 206,
+   "months_inventory": 3.8,
+   "sp_lp": 99,
+   "dom": 30,
+   "pdom": 41,
+   "hpi": {
+    "benchmark": 761300,
+    "yoy_pct": -5.16
+   }
+  },
+  "Toronto E06": {
+   "name": "Toronto E06",
+   "sales": 26,
+   "avg_price": 923925,
+   "median_price": 770000,
+   "new_listings": 93,
+   "snlr": 36.0,
+   "active_listings": 131,
+   "months_inventory": 4.2,
+   "sp_lp": 99,
+   "dom": 37,
+   "pdom": 50,
+   "hpi": {
+    "benchmark": 901200,
+    "yoy_pct": -7.11
+   }
+  },
+  "Toronto E07": {
+   "name": "Toronto E07",
+   "sales": 39,
+   "avg_price": 748644,
+   "median_price": 778000,
+   "new_listings": 93,
+   "snlr": 47.0,
+   "active_listings": 160,
+   "months_inventory": 3.6,
+   "sp_lp": 101,
+   "dom": 23,
+   "pdom": 30,
+   "hpi": {
+    "benchmark": 715200,
+    "yoy_pct": -6.58
+   }
+  },
+  "Toronto E08": {
+   "name": "Toronto E08",
+   "sales": 36,
+   "avg_price": 900617,
+   "median_price": 803000,
+   "new_listings": 130,
+   "snlr": 33.9,
+   "active_listings": 206,
+   "months_inventory": 5.4,
+   "sp_lp": 97,
+   "dom": 41,
+   "pdom": 54,
+   "hpi": {
+    "benchmark": 782900,
+    "yoy_pct": -8.1
+   }
+  },
+  "Toronto E09": {
+   "name": "Toronto E09",
+   "sales": 47,
+   "avg_price": 685353,
+   "median_price": 770000,
+   "new_listings": 138,
+   "snlr": 37.4,
+   "active_listings": 252,
+   "months_inventory": 4.6,
+   "sp_lp": 99,
+   "dom": 39,
+   "pdom": 54,
+   "hpi": {
+    "benchmark": 697500,
+    "yoy_pct": -7.7
+   }
+  },
+  "Toronto E10": {
+   "name": "Toronto E10",
+   "sales": 43,
+   "avg_price": 946392,
+   "median_price": 940000,
+   "new_listings": 117,
+   "snlr": 41.6,
+   "active_listings": 150,
+   "months_inventory": 3.8,
+   "sp_lp": 97,
+   "dom": 30,
+   "pdom": 42,
+   "hpi": {
+    "benchmark": 883600,
+    "yoy_pct": -5.16
+   }
+  },
+  "Toronto E11": {
+   "name": "Toronto E11",
+   "sales": 28,
+   "avg_price": 726530,
+   "median_price": 685000,
+   "new_listings": 100,
+   "snlr": 35.4,
+   "active_listings": 174,
+   "months_inventory": 5.0,
+   "sp_lp": 99,
+   "dom": 51,
+   "pdom": 59,
+   "hpi": {
+    "benchmark": 653600,
+    "yoy_pct": -9.54
+   }
+  }
+ }
+}

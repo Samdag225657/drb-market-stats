@@ -1,0 +1,27 @@
+# Checks each real estate board for a new monthly report, every morning from the 1st to the 20th.
+# When one appears it extracts the numbers, checks them, and commits publish/<board>.json.
+# Client websites read that file directly, so every site updates with no GHL changes.
+name: Market stats update
+on:
+  schedule:
+    - cron: "15 14 1-20 * *"   # 7:15 am Calgary / 9:15 am Toronto (standard time)
+  workflow_dispatch: {}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install PDF and OCR tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
+      - run: pip install pdfplumber pillow anthropic
+      - name: Check boards and extract new reports
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: python3 update_market.py
+      - name: Publish
+        run: |
+          git config user.name "drb-bot"; git config user.email "bot@digitalrealtorblueprint.com"
+          git add data publish
+          git diff --cached --quiet || (git commit -m "Market stats update" && git push)

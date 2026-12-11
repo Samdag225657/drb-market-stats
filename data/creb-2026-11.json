@@ -1,0 +1,337 @@
+{
+ "board": "CREB",
+ "month": "November",
+ "year": 2026,
+ "released": "December 2026",
+ "source": "CREB\u00ae monthly statistics",
+ "source_url": "https://www.creb.com/Housing_Statistics/",
+ "areas": {
+  "City of Calgary": {
+   "sales": 1339,
+   "new_listings": 2063,
+   "active_listings": 5390,
+   "months_inventory": 4.03,
+   "hpi": {
+    "benchmark": 559500,
+    "yoy_pct": 0.2
+   },
+   "avg_price": 627318,
+   "median_price": 555000,
+   "dom": 47,
+   "sp_lp": 96.9,
+   "ytd_sales": 19208,
+   "sales_yoy_pct": -13.4,
+   "avg_price_yoy_pct": 1.8,
+   "detached": {
+    "sales": 716,
+    "avg_price": 794605,
+    "median_price": 667250,
+    "benchmark": 728600,
+    "yoy_pct": -0.0
+   },
+   "condo_apt": {
+    "sales": 266,
+    "avg_price": 324209,
+    "median_price": 280750,
+    "benchmark": 283400,
+    "yoy_pct": -8.1
+   },
+   "semi": {
+    "sales": 137,
+    "avg_price": 687121,
+    "median_price": 590000,
+    "benchmark": 656800,
+    "yoy_pct": 1.0
+   },
+   "townhouse": {
+    "sales": 220,
+    "avg_price": 457292,
+    "median_price": 444250,
+    "benchmark": 427400,
+    "yoy_pct": 428200
+   }
+  },
+  "City Centre": {
+   "sales": 240,
+   "new_listings": 439,
+   "active_listings": 1281,
+   "months_inventory": 5.34,
+   "detached": {
+    "sales": 83,
+    "benchmark": 990700,
+    "yoy_pct": 4.7
+   },
+   "condo_apt": {
+    "sales": 95,
+    "benchmark": 286900,
+    "yoy_pct": -8.4
+   },
+   "semi": {
+    "sales": 34,
+    "benchmark": 965300,
+    "yoy_pct": 3.1
+   },
+   "townhouse": {
+    "sales": 28,
+    "benchmark": 550200,
+    "yoy_pct": -4.4
+   },
+   "hpi": {
+    "benchmark": 990700,
+    "yoy_pct": 4.7,
+    "type": "detached"
+   }
+  },
+  "North East": {
+   "sales": 123,
+   "new_listings": 244,
+   "active_listings": 667,
+   "months_inventory": 5.42,
+   "detached": {
+    "sales": 77,
+    "benchmark": 543100,
+    "yoy_pct": -7.1
+   },
+   "condo_apt": {
+    "sales": 13,
+    "benchmark": 246900,
+    "yoy_pct": -10.7
+   },
+   "semi": {
+    "sales": 12,
+    "benchmark": 436200,
+    "yoy_pct": -6.2
+   },
+   "townhouse": {
+    "sales": 21,
+    "benchmark": 346700,
+    "yoy_pct": -6.8
+   },
+   "hpi": {
+    "benchmark": 543100,
+    "yoy_pct": -7.1,
+    "type": "detached"
+   }
+  },
+  "North": {
+   "sales": 184,
+   "new_listings": 275,
+   "active_listings": 729,
+   "months_inventory": 3.96,
+   "detached": {
+    "sales": 101,
+    "benchmark": 630900,
+    "yoy_pct": -2.7
+   },
+   "condo_apt": {
+    "sales": 26,
+    "benchmark": 293600,
+    "yoy_pct": -6.9
+   },
+   "semi": {
+    "sales": 15,
+    "benchmark": 509200,
+    "yoy_pct": -1.8
+   },
+   "townhouse": {
+    "sales": 42,
+    "benchmark": 384000,
+    "yoy_pct": -5.4
+   },
+   "hpi": {
+    "benchmark": 630900,
+    "yoy_pct": -2.7,
+    "type": "detached"
+   }
+  },
+  "North West": {
+   "sales": 174,
+   "new_listings": 229,
+   "active_listings": 548,
+   "months_inventory": 3.15,
+   "detached": {
+    "sales": 101,
+    "benchmark": 762100,
+    "yoy_pct": -0.4
+   },
+   "condo_apt": {
+    "sales": 23,
+    "benchmark": 279100,
+    "yoy_pct": -6.8
+   },
+   "semi": {
+    "sales": 23,
+    "benchmark": 666700,
+    "yoy_pct": 1.5
+   },
+   "townhouse": {
+    "sales": 27,
+    "benchmark": 405000,
+    "yoy_pct": -5.0
+   },
+   "hpi": {
+    "benchmark": 762100,
+    "yoy_pct": -0.4,
+    "type": "detached"
+   }
+  },
+  "West": {
+   "sales": 141,
+   "new_listings": 175,
+   "active_listings": 426,
+   "months_inventory": 3.02,
+   "detached": {
+    "sales": 68,
+    "benchmark": 985600,
+    "yoy_pct": 4.8
+   },
+   "condo_apt": {
+    "sales": 30,
+    "benchmark": 314200,
+    "yoy_pct": -5.9
+   },
+   "semi": {
+    "sales": 24,
+    "benchmark": 758100,
+    "yoy_pct": -1.3
+   },
+   "townhouse": {
+    "sales": 19,
+    "benchmark": 431400,
+    "yoy_pct": -6.0
+   },
+   "hpi": {
+    "benchmark": 985600,
+    "yoy_pct": 4.8,
+    "type": "detached"
+   }
+  },
+  "South": {
+   "sales": 256,
+   "new_listings": 369,
+   "active_listings": 840,
+   "months_inventory": 3.28,
+   "detached": {
+    "sales": 155,
+    "benchmark": 699100,
+    "yoy_pct": -0.0
+   },
+   "condo_apt": {
+    "sales": 43,
+    "benchmark": 260600,
+    "yoy_pct": -10.0
+   },
+   "semi": {
+    "sales": 14,
+    "benchmark": 505100,
+    "yoy_pct": -1.9
+   },
+   "townhouse": {
+    "sales": 44,
+    "benchmark": 379900,
+    "yoy_pct": -3.5
+   },
+   "hpi": {
+    "benchmark": 699100,
+    "yoy_pct": -0.0,
+    "type": "detached"
+   }
+  },
+  "South East": {
+   "sales": 179,
+   "new_listings": 253,
+   "active_listings": 689,
+   "months_inventory": 3.85,
+   "detached": {
+    "sales": 104,
+    "benchmark": 674900,
+    "yoy_pct": -1.9
+   },
+   "condo_apt": {
+    "sales": 32,
+    "benchmark": 300000,
+    "yoy_pct": -8.9
+   },
+   "semi": {
+    "sales": 11,
+    "benchmark": 499900,
+    "yoy_pct": -1.2
+   },
+   "townhouse": {
+    "sales": 32,
+    "benchmark": 410300,
+    "yoy_pct": -5.1
+   },
+   "hpi": {
+    "benchmark": 674900,
+    "yoy_pct": -1.9,
+    "type": "detached"
+   }
+  },
+  "East": {
+   "sales": 42,
+   "new_listings": 76,
+   "active_listings": 196,
+   "months_inventory": 4.67,
+   "detached": {
+    "sales": 27,
+    "benchmark": 466400,
+    "yoy_pct": -7.8
+   },
+   "condo_apt": {
+    "sales": 4,
+    "benchmark": 203000,
+    "yoy_pct": -11.9
+   },
+   "semi": {
+    "sales": 4,
+    "benchmark": 366500,
+    "yoy_pct": -7.0
+   },
+   "townhouse": {
+    "sales": 7,
+    "benchmark": 267600,
+    "yoy_pct": -11.6
+   },
+   "hpi": {
+    "benchmark": 466400,
+    "yoy_pct": -7.8,
+    "type": "detached"
+   }
+  },
+  "Airdrie": {
+   "sales": 67,
+   "new_listings": 138,
+   "active_listings": 408,
+   "months_inventory": 6.09,
+   "avg_price": 480668,
+   "median_price": 477500,
+   "hpi": {
+    "benchmark": 492900,
+    "yoy_pct": -4.1
+   }
+  },
+  "Chestermere": {
+   "sales": 40,
+   "new_listings": 87,
+   "active_listings": 277,
+   "months_inventory": 6.93,
+   "avg_price": 646219,
+   "median_price": 617250,
+   "hpi": {
+    "benchmark": 690200,
+    "yoy_pct": 0.6
+   }
+  },
+  "Okotoks": {
+   "sales": 41,
+   "new_listings": 45,
+   "active_listings": 104,
+   "months_inventory": 2.54,
+   "hpi": {
+    "benchmark": 595100
+   },
+   "_ocr": true
+  }
+ }
+}
