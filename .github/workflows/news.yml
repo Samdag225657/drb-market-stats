@@ -1,0 +1,21 @@
+# Refreshes the headline lists that client websites show in their News section, every morning.
+name: News headlines update
+on:
+  schedule:
+    - cron: "40 13 * * *"   # 6:40 am Calgary (standard time)
+  workflow_dispatch: {}
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Collect headlines
+        run: python3 news.py calgary
+      - name: Publish
+        run: |
+          git config user.name "drb-bot"; git config user.email "bot@digitalrealtorblueprint.com"
+          git add publish
+          git diff --cached --quiet || (git commit -m "News headlines update" && git pull --rebase -q && git push)

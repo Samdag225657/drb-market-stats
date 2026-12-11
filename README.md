@@ -15,3 +15,6 @@ Live address for websites: `https://raw.githubusercontent.com/Samdag225657/drb-m
 **Run it by hand:** Actions tab > "Market stats update" > Run workflow.
 
 **Add a board:** add an entry to `boards.json` (and a parser in `parsers/` if the board's PDF has clean tables; otherwise use `"parser": "llm"`).
+
+## News headlines
+`news.py` collects Calgary real estate headlines (CREB, LiveWire Calgary, CBC Calgary, Better Dwelling) every morning and writes `publish/news-calgary.json`. Headline, link, source and date only. Client sites set `news_endpoint` to its raw URL.
