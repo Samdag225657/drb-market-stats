@@ -488,8 +488,24 @@ DRB.on(function(root){
   var desktop = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
   if (desktop) document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY <= 0) setTimeout(fire, 50); });
   else {
-    setTimeout(fire, 45000);
-    window.addEventListener("scroll", function(){ var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.6) fire(); }, {passive: true});
+    /* Phones and tablets: a small bottom banner that never covers the page. The form only opens when the visitor taps it. */
+    var nudge = null;
+    var hide = function(){ if (nudge) { nudge.remove(); nudge = null; root.classList.remove("has-nudge"); } };
+    var show = function(){
+      if (fired || DRB.store.get(key) || DRB.store.get("drb-lead")) return;
+      if (document.querySelector(".modal:not([hidden])")) return;
+      fired = true; DRB.store.set(key, "1");
+      var t = m.querySelector(".exit-big");
+      nudge = document.createElement("div"); nudge.className = "nudge"; nudge.setAttribute("role", "region"); nudge.setAttribute("aria-label", "Free market report");
+      nudge.innerHTML = '<p><b></b><span>Free, once a month</span></p><button type="button" class="go">Get it</button><button type="button" class="nx" aria-label="Close">&times;</button>';
+      nudge.querySelector("b").textContent = t ? t.textContent.trim() : "Market Report";
+      nudge.querySelector(".go").addEventListener("click", function(){ hide(); DRB.modal("drb-exit", true); });
+      nudge.querySelector(".nx").addEventListener("click", hide);
+      root.appendChild(nudge); root.classList.add("has-nudge");
+    };
+    document.addEventListener("drb:lead", hide);
+    setTimeout(show, 45000);
+    window.addEventListener("scroll", function(){ var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.6) show(); }, {passive: true});
   }
 });
 
