@@ -1,0 +1,497 @@
+<script>
+/* DRB agent website: core runtime. Every widget registers an init with DRB.on(fn); core runs them once the page is in the DOM
+   (also on GHL's "hydrationDone" event, since GHL renders Custom Code after load). */
+(function(){
+  var W = window, D = document;
+  if (W.DRB && W.DRB.__core) return;
+  var inits = [], started = false;
+  var DRB = W.DRB = W.DRB || {};
+  DRB.__core = true;
+  DRB.on = function(fn){ inits.push(fn); if (started) safe(fn); };
+  function safe(fn){ try { fn(DRB.root) } catch (e) { if (W.console) console.warn("DRB widget error", e) } }
+  DRB.cfg = function(){ var el = D.getElementById("drb-config"); try { return el ? JSON.parse(el.textContent) : {} } catch (e) { return {} } };
+  DRB.money = function(n, cents){ if (!isFinite(n)) return "$0"; return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-CA", {minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0}); };
+  DRB.pct = function(n, d){ return (isFinite(n) ? n : 0).toFixed(d == null ? 2 : d) + "%"; };
+  DRB.calm = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  DRB.store = { get: function(k){ try { return W.sessionStorage.getItem(k) } catch (e) { return null } }, set: function(k, v){ try { W.sessionStorage.setItem(k, v) } catch (e) {} } };
+  DRB.scrollTo = function(el){ if (el) el.scrollIntoView({behavior: DRB.calm ? "auto" : "smooth", block: "start"}); };
+
+  /* Modal helper used by the popup, booking and quiz widgets */
+  DRB.modal = function(id, open){
+    var m = D.getElementById(id); if (!m) return;
+    if (open === false) { m.hidden = true; D.documentElement.style.overflow = ""; if (m._from) m._from.focus(); return; }
+    m._from = D.activeElement; m.hidden = false; D.documentElement.style.overflow = "hidden";
+    var f = m.querySelector("input,select,button,textarea,[tabindex]"); if (f) setTimeout(function(){ f.focus() }, 30);
+  };
+
+  DRB.on(function(root){
+    /* Desktop dropdowns */
+    root.querySelectorAll(".nav [data-dd]").forEach(function(btn){
+      var panel = D.getElementById(btn.getAttribute("aria-controls"));
+      function set(on){ btn.setAttribute("aria-expanded", on ? "true" : "false"); panel.hidden = !on; }
+      btn.addEventListener("click", function(e){ e.stopPropagation(); var on = btn.getAttribute("aria-expanded") !== "true";
+        root.querySelectorAll(".nav [data-dd][aria-expanded='true']").forEach(function(b){ if (b !== btn) { b.setAttribute("aria-expanded","false"); D.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
+        set(on); });
+      panel.addEventListener("click", function(e){ e.stopPropagation(); });
+      D.addEventListener("click", function(){ set(false); });
+      D.addEventListener("keydown", function(e){ if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); } });
+    });
+    /* Mobile drawer */
+    var burger = root.querySelector(".burger"), drawer = D.getElementById("drb-drawer");
+    if (burger && drawer) {
+      burger.addEventListener("click", function(){ drawer.hidden = false; burger.setAttribute("aria-expanded","true"); drawer.querySelector(".x").focus(); });
+      function close(){ drawer.hidden = true; burger.setAttribute("aria-expanded","false"); burger.focus(); }
+      drawer.querySelector(".x").addEventListener("click", close);
+      drawer.addEventListener("click", function(e){ if (e.target === drawer) close(); });
+      D.addEventListener("keydown", function(e){ if (e.key === "Escape" && !drawer.hidden) close(); });
+    }
+    /* Photos fall back to the drawn illustration when they can't load */
+    root.querySelectorAll("img.photo").forEach(function(img){
+      function drop(){ img.remove(); }
+      if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener("error", drop);
+    });
+    /* Any element with data-go="#id" scrolls to that section; data-pick presets a select inside it */
+    root.querySelectorAll("[data-go]").forEach(function(el){
+      el.addEventListener("click", function(e){
+        var t = D.querySelector(el.getAttribute("data-go")); if (!t) return;
+        e.preventDefault(); DRB.scrollTo(t);
+        var pick = el.getAttribute("data-pick"); if (pick) { var s = t.querySelector("select[data-pickable]"); if (s) { s.value = pick; } }
+        var first = t.querySelector("input:not([type=hidden]),select"); if (first) setTimeout(function(){ first.focus({preventScroll:true}) }, 450);
+      });
+    });
+    /* Close buttons for every modal */
+    root.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ DRB.modal(b.getAttribute("data-close"), false); }); });
+    root.querySelectorAll(".modal").forEach(function(m){
+      m.addEventListener("click", function(e){ if (e.target === m) DRB.modal(m.id, false); });
+      D.addEventListener("keydown", function(e){ if (e.key === "Escape" && !m.hidden) DRB.modal(m.id, false); });
+    });
+    root.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); DRB.modal(b.getAttribute("data-open"), true); }); });
+    /* Simple tab sets (used by calculators and news) */
+    root.querySelectorAll("[role=tablist]").forEach(function(list){
+      var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+      function pick(tab, focus){ tabs.forEach(function(t){ var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; var p = D.getElementById(t.getAttribute("aria-controls")); if (p) p.hidden = !on; }); if (focus) tab.focus(); if (list.hasAttribute("data-hash") && tab.dataset.key) { try { history.replaceState(null, "", "#" + tab.dataset.key) } catch (e) {} } }
+      tabs.forEach(function(t, i){
+        t.addEventListener("click", function(){ pick(t); });
+        t.addEventListener("keydown", function(e){ var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (n) { e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true); } });
+      });
+      if (list.hasAttribute("data-hash")) { var h = (location.hash || "").slice(1); var m = tabs.filter(function(t){ return t.dataset.key === h })[0]; if (m) pick(m); }
+    });
+  });
+
+  /* Always open a new page at the top (the artifact viewer and some browsers keep the old scroll position).
+     If the link points at a section (#hv-section), go to that section instead. */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop(){
+    var t = location.hash && D.getElementById(location.hash.slice(1));
+    if (t) { t.scrollIntoView({block: "start"}); return; }
+    W.scrollTo(0, 0);
+    var first = D.getElementById("drb") || D.body; if (first && first.scrollIntoView) first.scrollIntoView({block: "start"});
+  }
+  function start(){ if (started) return; DRB.root = D.getElementById("drb"); if (!DRB.root) return; started = true; toTop(); inits.forEach(safe); }
+  W.addEventListener("pageshow", function(e){ if (e.persisted) toTop(); });
+  DRB.start = start;
+  if (D.readyState !== "loading") setTimeout(start, 0); else D.addEventListener("DOMContentLoaded", start);
+  D.addEventListener("hydrationDone", start);
+  W.addEventListener("load", start);
+  /* GHL can paint the Custom Code element after every event above has fired, so keep checking for a few seconds. */
+  var tries = 0, poll = setInterval(function(){ if (started || ++tries > 60) { clearInterval(poll); return; } start(); }, 250);
+})();
+
+
+/* One handler for every lead form on the site.
+   Each <form class="lead" data-form="home-value" data-tag="web-home-value"> posts the same payload shape, so one GHL inbound-webhook
+   workflow can route every form by its "form" and "tag" values. Demo mode shows the success state without sending anything. */
+DRB.on(function(root){
+  var cfg = DRB.cfg(), D = document;
+  var qs = new URLSearchParams(location.search), track = {};
+  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid"].forEach(function(k){ var v = qs.get(k); if (v) track[k] = v; });
+
+  function labelOf(el){ var l = el.closest("label"); if (l) { var t = (l.childNodes[0] && l.childNodes[0].textContent || "").trim(); if (t) return t.toLowerCase(); } var fs = el.closest("fieldset"); if (fs) { var lg = fs.querySelector("legend"); if (lg) return lg.textContent.trim().toLowerCase(); } return "this field"; }
+  function check(scope){
+    var bad = Array.prototype.find.call(scope.querySelectorAll("[required]"), function(el){
+      if (el.type === "radio") return !scope.querySelector("input[name='" + el.name + "']:checked");
+      return !el.checkValidity();
+    });
+    if (!bad) return "";
+    var msg = bad.type === "checkbox" ? "Check the consent box so we can send this to you." :
+      bad.type === "email" ? "Enter an email address like name@example.com." :
+      bad.type === "tel" ? "Enter a phone number, like 905-555-0123." :
+      bad.type === "radio" ? "Choose an option for " + labelOf(bad) + "." : "Fill in " + labelOf(bad) + ".";
+    return {el: bad, msg: msg};
+  }
+
+  root.querySelectorAll("form.lead").forEach(function(form){
+    var err = form.querySelector(".ferr"), btn = form.querySelector("[type=submit]"), label = btn ? btn.textContent : "";
+    var steps = Array.prototype.slice.call(form.querySelectorAll(".fstep")), at = 0;
+    var bar = form.querySelector(".fsteps .bar i"), count = form.querySelector(".fsteps .n");
+    function show(i){
+      at = i; steps.forEach(function(s, k){ s.hidden = k !== i; });
+      if (bar) bar.style.width = ((i + 1) / steps.length * 100) + "%";
+      if (count) count.textContent = "Step " + (i + 1) + " of " + steps.length;
+      var f = steps[i].querySelector("input:not([type=hidden]),select,textarea"); if (f && i > 0) f.focus({preventScroll:true});
+    }
+    if (steps.length) {
+      show(0);
+      form.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){
+        var bad = check(steps[at]); if (bad) { err.textContent = bad.msg; err.hidden = false; bad.el.focus(); return; }
+        err.hidden = true; show(Math.min(at + 1, steps.length - 1)); }); });
+      form.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click", function(){ err.hidden = true; show(Math.max(at - 1, 0)); }); });
+      /* Picking a pill on a step that has only pills moves on by itself */
+      steps.forEach(function(s, k){ if (s.hasAttribute("data-auto")) s.addEventListener("change", function(e){ if (e.target.type === "radio" && k < steps.length - 1) setTimeout(function(){ show(k + 1) }, 180); }); });
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault(); err.hidden = true;
+      var bad = check(form); if (bad) {
+        if (steps.length) { var si = steps.indexOf(bad.el.closest(".fstep")); if (si > -1 && si !== at) show(si); }
+        err.textContent = bad.msg; err.hidden = false; bad.el.focus(); return;
+      }
+      var data = {}; new FormData(form).forEach(function(v, k){ data[k] = data[k] ? data[k] + ", " + v : v; });
+      data.form = form.getAttribute("data-form"); data.tag = form.getAttribute("data-tag");
+      data.start = {"web-home-value": "start-seller", "web-buyer-search": "start-buyer", "web-quiz": "start-buyer", "web-precon-vip": "start-precon"}[data.tag] || "";
+      data.source = "Website";
+      data.page_url = location.href.split("?")[0]; data.page_title = D.title;
+      Object.keys(track).forEach(function(k){ data[k] = track[k]; });
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      var done = function(){
+        var card = form.closest(".fcard") || form.parentNode, ok = card.querySelector(".fdone");
+        form.hidden = true; card.querySelectorAll("[data-hide-on-done]").forEach(function(x){ x.hidden = true; });
+        if (ok) { var n = ok.querySelector("[data-first]"); if (n && data.first_name) n.textContent = ", " + data.first_name; ok.hidden = false; ok.setAttribute("tabindex","-1"); ok.focus(); }
+        if (window.dataLayer) window.dataLayer.push({event: "lead_submit", form: data.form});
+        if (window.fbq) window.fbq("track", "Lead", {content_name: data.form});
+        D.dispatchEvent(new CustomEvent("drb:lead", {detail: data}));
+      };
+      var fail = function(){ if (btn) { btn.disabled = false; btn.textContent = label; } err.textContent = "That didn't go through. Check your connection and try again, or call " + (cfg.phone || "us") + "."; err.hidden = false; };
+      if (cfg.form_mode === "webhook" && cfg.form_webhook_url) {
+        fetch(cfg.form_webhook_url, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(data).toString()}).then(done).catch(fail);
+      } else { setTimeout(done, 450); }
+    });
+  });
+});
+
+
+/* 01 · Julie AI chat (demo script). Shows how Julie greets, qualifies and captures a lead. */
+DRB.on(function(root){
+  var box = document.getElementById("drb-julie"); if (!box) return;
+  var cfg = DRB.cfg(), fab = box.querySelector(".julie-fab"), panel = box.querySelector(".julie-panel"), log = panel.querySelector(".log"), quick = panel.querySelector(".quick"), say = panel.querySelector(".say"), input = say.querySelector("input");
+  var lead = {form: "chat", tag: "web-chat"}, stage = "start", agentFirst = cfg.agent_first || "your agent";
+  function add(text, who){ var m = document.createElement("div"); m.className = "msg " + (who || "bot"); m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; }
+  function bot(text, opts){ quick.innerHTML = ""; setTimeout(function(){ add(text); (opts || []).forEach(function(o){ var b = document.createElement("button"); b.type = "button"; b.textContent = o; b.addEventListener("click", function(){ answer(o); }); quick.appendChild(b); }); }, DRB.calm ? 0 : 450); }
+  function open(on){ panel.hidden = !on; fab.setAttribute("aria-expanded", on); if (on) { if (!log.children.length) start(); setTimeout(function(){ input.focus(); }, 60); } else fab.focus(); }
+  function start(){ stage = "intent"; bot("Hi, I'm Julie, " + agentFirst + "'s assistant. What can I help you with today?", ["Buying a home", "Selling my home", "Pre-construction", "Just browsing"]); }
+  function answer(text){
+    add(text, "me"); quick.innerHTML = "";
+    if (stage === "intent") { lead.intent = text;
+      if (/sell/i.test(text)) { stage = "when"; bot("Great. When are you thinking of selling?", ["In the next 3 months", "3–6 months", "Later this year", "Just curious about value"]); }
+      else if (/pre/i.test(text)) { stage = "when"; bot("Pre-construction is busy right now. Are you buying to live in, or to invest?", ["Live in", "Invest", "Not sure yet"]); }
+      else if (/brows/i.test(text)) { stage = "when"; bot("No problem. Would a monthly market report for your area be useful?", ["Yes please", "Maybe later"]); }
+      else { stage = "when"; bot("Exciting. Roughly what price range are you looking at?", ["Under $500K", "$500K–$800K", "$800K+", "Not sure yet"]); }
+    } else if (stage === "when") { lead.detail = text; stage = "name"; bot("Got it. What's your first name?"); }
+    else if (stage === "name") { lead.first_name = text; stage = "phone"; bot("Thanks, " + text + ". What's the best number for " + agentFirst + " to text you?"); }
+    else if (stage === "phone") {
+      if (text.replace(/\D/g, "").length < 10) { bot("That number looks short. Could you type the full 10-digit number?"); return; }
+      lead.phone = text; stage = "done"; lead.source = "Website"; lead.start = /sell/i.test(lead.intent || "") ? "start-seller" : (/pre/i.test(lead.intent || "") ? "start-precon" : (/buy/i.test(lead.intent || "") ? "start-buyer" : "")); lead.page_url = location.href.split("?")[0];
+      if (cfg.form_mode === "webhook" && cfg.form_webhook_url) fetch(cfg.form_webhook_url, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(lead).toString()}).catch(function(){});
+      bot("Perfect. " + agentFirst + " will text you shortly. Want to pick a time for a quick call now?", ["Book a call", "I'm all set"]);
+    } else if (stage === "done") {
+      if (/book/i.test(text)) { open(false); DRB.modal("drb-book", true); } else bot("Sounds good. Talk soon!");
+    }
+  }
+  fab.addEventListener("click", function(){ open(panel.hidden); });
+  panel.querySelector(".x").addEventListener("click", function(){ open(false); });
+  say.addEventListener("submit", function(e){ e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ""; if (stage === "start") start(); answer(v); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) open(false); });
+});
+
+
+/* 03 · Calculators. Pure math lives in DRB.calc so it can be tested on its own; the UI code reads inputs and writes results. */
+(function(){
+  var C = DRB.calc = {};
+  /* Canadian fixed-rate mortgages compound semi-annually. Rate per payment period: */
+  C.periodRate = function(annualPct, perYear){ return Math.pow(1 + annualPct / 200, 2 / perYear) - 1; };
+  C.pmt = function(principal, i, n){ if (principal <= 0) return 0; if (i === 0) return principal / n; return principal * i / (1 - Math.pow(1 + i, -n)); };
+  C.pv = function(payment, i, n){ if (payment <= 0) return 0; if (i === 0) return payment * n; return payment * (1 - Math.pow(1 + i, -n)) / i; };
+  C.periodsToPay = function(principal, i, pay){ if (pay <= principal * i) return Infinity; return -Math.log(1 - principal * i / pay) / Math.log(1 + i); };
+  /* Payment for a frequency. Accelerated payments are the monthly payment split, which pays the loan off sooner. */
+  C.payment = function(principal, ratePct, years, freq){
+    var mi = C.periodRate(ratePct, 12), monthly = C.pmt(principal, mi, years * 12);
+    if (freq === "biweekly") { var bi = C.periodRate(ratePct, 26); return {pay: C.pmt(principal, bi, years * 26), i: bi, per: 26}; }
+    if (freq === "weekly") { var wi = C.periodRate(ratePct, 52); return {pay: C.pmt(principal, wi, years * 52), i: wi, per: 52}; }
+    if (freq === "accbiweekly") return {pay: monthly / 2, i: C.periodRate(ratePct, 26), per: 26};
+    if (freq === "accweekly") return {pay: monthly / 4, i: C.periodRate(ratePct, 52), per: 52};
+    return {pay: monthly, i: mi, per: 12};
+  };
+  /* Minimum down payment (CMHC, since Dec 15 2024): 5% to $500K, 10% on the portion to $1.5M, 20% at $1.5M and up. */
+  C.minDown = function(price){ if (price >= 1500000) return price * 0.2; if (price <= 500000) return price * 0.05; return 25000 + (price - 500000) * 0.1; };
+  /* CMHC premium as a share of the loan, by loan-to-value. +0.20% for a 30-year amortization. */
+  C.premiumRate = function(ltv, am30){ var r = ltv <= 0.65 ? 0.006 : ltv <= 0.75 ? 0.017 : ltv <= 0.80 ? 0.024 : ltv <= 0.85 ? 0.028 : ltv <= 0.90 ? 0.031 : 0.04; return ltv > 0.8 && am30 ? r + 0.002 : r; };
+  C.insured = function(price, down){ return down / price < 0.2 && price < 1500000; };
+  C.premium = function(price, down, am30){ if (!C.insured(price, down)) return 0; var loan = price - down; return loan * C.premiumRate(loan / price, am30); };
+  function tiered(price, brackets){ var tax = 0, low = 0; for (var k = 0; k < brackets.length; k++) { var top = brackets[k][0], r = brackets[k][1]; if (price > low) tax += (Math.min(price, top) - low) * r; low = top; } return tax; }
+  /* Ontario LTT for a home with one or two single-family residences */
+  C.ltt = function(price){ return tiered(price, [[55000,.005],[250000,.01],[400000,.015],[2000000,.02],[Infinity,.025]]); };
+  /* Toronto MLTT, rates for deeds registered on or after April 1, 2026 */
+  C.mltt = function(price){ return tiered(price, [[55000,.005],[250000,.01],[400000,.015],[2000000,.02],[3000000,.025],[4000000,.044],[5000000,.0545],[10000000,.065],[20000000,.0755],[Infinity,.086]]); };
+  C.landTax = function(price, toronto, ftb){
+    var prov = C.ltt(price), muni = toronto ? C.mltt(price) : 0, reb = 0;
+    if (ftb) { reb += Math.min(prov, 4000); if (toronto) reb += Math.min(muni, 4475); }
+    return {prov: prov, muni: muni, rebate: reb, total: prov + muni - reb};
+  };
+  /* Alberta has no land transfer tax. Land Titles charges $50 + $5 per $5,000 (or part) of value to register
+     the transfer, and the same on the mortgage amount (fee schedule effective Oct 20, 2024). */
+  C.abTitle = function(amount){ return amount > 0 ? 50 + 5 * Math.ceil(amount / 5000) : 0; };
+  C.abFees = function(price, mortgage){ var t = C.abTitle(price), m = C.abTitle(mortgage); return {transfer: t, mortgage: m, total: t + m}; };
+  /* Affordability with the stress test: qualify at the greater of 5.25% or your rate + 2%. GDS 39%, TDS 44%. */
+  C.afford = function(o){
+    var q = Math.max(5.25, o.rate + 2), m = o.income / 12, housing = o.tax + o.heat + o.condo * 0.5;
+    var gds = 0.39 * m - housing, tds = 0.44 * m - housing - o.debts, maxPay = Math.min(gds, tds);
+    var maxLoan = C.pv(maxPay, C.periodRate(q, 12), o.years * 12);
+    var lo = 0, hi = 20000000;
+    function ok(price){ if (o.down < C.minDown(price)) return false; var loan = price - o.down; if (loan <= 0) return true; if (C.insured(price, o.down)) loan += C.premium(price, o.down, o.years === 30); return loan <= maxLoan; }
+    if (maxPay <= 0) return {price: 0, loan: 0, qrate: q, limit: tds < gds ? "Debts (TDS 44%)" : "Housing costs (GDS 39%)", maxPay: 0};
+    for (var k = 0; k < 60; k++) { var mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    var price = Math.floor(lo / 1000) * 1000, loanAt = Math.max(0, price - o.down) + (C.insured(price, o.down) ? C.premium(price, o.down, o.years === 30) : 0);
+    var limitByDown = o.down < C.minDown(price + 5000) && loanAt < maxLoan * 0.97;
+    return {price: price, loan: loanAt, qrate: q, maxPay: maxPay, payment: C.pmt(loanAt, C.periodRate(o.rate, 12), o.years * 12),
+      limit: limitByDown ? "Down payment (minimum rules)" : (tds < gds ? "Debts (TDS 44%)" : "Housing costs (GDS 39%)")};
+  };
+  C.rentBuy = function(o){
+    var down = o.price * o.downpct / 100, prem = C.premium(o.price, down, false), loan = o.price - down + prem;
+    var i = C.periodRate(o.rate, 12), pay = C.pmt(loan, i, 25 * 12), closing = C.abFees(o.price, loan).total + 2500;
+    var value = o.price, bal = loan, rent = o.rent, buyInv = 0, rentInv = down + closing, r = o.ret / 1200, months = Math.round(o.years * 12), own1 = 0;
+    for (var t = 1; t <= months; t++) {
+      var own = pay + value * (o.taxpct / 100) / 12 + value * (o.maint / 100) / 12; if (t === 1) own1 = own;
+      var diff = own - rent; if (diff > 0) rentInv += diff; else buyInv += -diff;
+      buyInv *= 1 + r; rentInv *= 1 + r;
+      var interest = bal * i; bal = Math.max(0, bal - (pay - interest));
+      value *= Math.pow(1 + o.grow / 100, 1 / 12);
+      if (t % 12 === 0) rent *= 1 + o.rentup / 100;
+    }
+    var buyNW = value - bal - value * 0.05 + buyInv;
+    return {buy: buyNW, rent: rentInv, value: value, own1: own1};
+  };
+  C.invest = function(o){
+    var down = o.price * o.downpct / 100, loan = o.price - down, pay = C.pmt(loan, C.periodRate(o.rate, 12), o.years * 12);
+    var gross = o.rent * 12 * (1 - o.vacancy / 100), opex = o.tax + o.ins + o.condo * 12 + o.rent * 12 * (o.maint + o.mgmt) / 100;
+    var noi = gross - opex, debt = pay * 12, cf = noi - debt, cash = down + o.closing;
+    return {noi: noi, cap: noi / o.price * 100, cf: cf / 12, coc: cf / cash * 100, dscr: debt ? noi / debt : 0, pay: pay, cash: cash};
+  };
+})();
+
+DRB.on(function(root){
+  var C = DRB.calc, $ = DRB.money;
+  function read(box){ var o = {}; box.querySelectorAll("[data-k]").forEach(function(el){ o[el.getAttribute("data-k")] = el.type === "checkbox" ? el.checked : el.tagName === "SELECT" && isNaN(+el.value) ? el.value : (parseFloat(el.value) || 0); }); return o; }
+  function out(box, k, v){ var el = box.querySelector("[data-o='" + k + "']"); if (el) el.textContent = v; }
+  function warn(box, msg){ var el = box.querySelector("[data-o='warn']"); if (!el) return; el.textContent = msg || ""; el.hidden = !msg; }
+  function yrs(n, per){ if (!isFinite(n)) return "Never at this payment"; var months = Math.ceil(n / per * 12), y = Math.floor(months / 12), m = months % 12; return y + " years" + (m ? " " + m + " months" : ""); }
+  var labels = {monthly: "Monthly payment", biweekly: "Bi-weekly payment", accbiweekly: "Accelerated bi-weekly payment", weekly: "Weekly payment", accweekly: "Accelerated weekly payment"};
+
+  var run = {
+    mortgage: function(b, o){
+      var down = o.price * o.downpct / 100, insured = C.insured(o.price, down), w = "";
+      if (down < C.minDown(o.price)) w = "The minimum down payment at this price is " + $(C.minDown(o.price)) + ".";
+      else if (insured && o.years === 30 && !o.ftb) w = "With under 20% down, a 30-year amortization is only for first-time buyers and new builds.";
+      var prem = C.premium(o.price, down, o.years === 30), loan = o.price - down + prem, p = C.payment(loan, o.rate, o.years, o.freq);
+      var n = C.periodsToPay(loan, p.i, p.pay), interest = isFinite(n) ? p.pay * n - loan : 0;
+      out(b, "freqlabel", labels[o.freq] || labels.monthly); out(b, "payment", $(p.pay, true)); out(b, "down", $(down) + " (" + o.downpct + "%)");
+      out(b, "premium", prem ? $(prem) : "Not needed"); out(b, "loan", $(loan)); out(b, "interest", $(interest)); out(b, "payoff", yrs(n, p.per)); warn(b, w);
+    },
+    afford: function(b, o){
+      var r = C.afford(o);
+      out(b, "price", $(r.price)); out(b, "loan", $(r.loan)); out(b, "payment", $(r.payment || 0) + "/mo"); out(b, "qrate", DRB.pct(r.qrate)); out(b, "limit", r.limit);
+      warn(b, r.price ? "" : "At these numbers the debt ratios leave no room for a mortgage. Try lowering monthly debts.");
+    },
+    abfees: function(b, o){ var loan = Math.max(0, o.price - o.down); loan += C.premium(o.price, o.down, false); var r = C.abFees(o.price, loan); out(b, "total", $(r.total)); out(b, "transfer", $(r.transfer)); out(b, "mortgage", $(r.mortgage)); out(b, "loan", $(loan)); },
+    ltt: function(b, o){ var r = C.landTax(o.price, o.toronto, o.ftb); out(b, "total", $(r.total)); out(b, "prov", $(r.prov)); out(b, "muni", o.toronto ? $(r.muni) : "Not applicable"); out(b, "rebate", r.rebate ? "-" + $(r.rebate) : "$0"); },
+    cmhc: function(b, o){
+      var md = C.minDown(o.price), pct = o.price ? o.down / o.price * 100 : 0, w = "";
+      if (o.down < md) w = "Below the minimum down payment of " + $(md) + " for this price.";
+      else if (o.price >= 1500000) w = "Homes at $1.5M and up need 20% down and can't be insured.";
+      var prem = C.premium(o.price, o.down, o.am30), rate = C.insured(o.price, o.down) ? C.premiumRate((o.price - o.down) / o.price, o.am30) * 100 : 0;
+      out(b, "premium", prem ? $(prem) : "$0 (20%+ down)"); out(b, "mindown", $(md)); out(b, "downpct", DRB.pct(pct, 1)); out(b, "rate", DRB.pct(rate)); out(b, "loan", $(o.price - o.down + prem)); warn(b, w);
+    },
+    closing: function(b, o){
+      var prem = C.premium(o.price, o.down, false), lt = C.abFees(o.price, Math.max(0, o.price - o.down) + prem).total, pst = 0, other = o.legal + o.title + o.inspect + o.adjust + o.moving;
+      var costs = lt + pst + other;
+      out(b, "cash", $(o.down + costs)); out(b, "down", $(o.down)); out(b, "ltt", $(lt)); out(b, "pst", $(pst)); out(b, "other", $(other)); out(b, "pct", DRB.pct(o.price ? costs / o.price * 100 : 0, 1));
+    },
+    rentbuy: function(b, o){
+      var r = C.rentBuy(o), gap = r.buy - r.rent;
+      out(b, "verdict", gap >= 0 ? "Buying comes out ahead by" : "Renting comes out ahead by"); out(b, "gap", $(Math.abs(gap)));
+      out(b, "buy", $(r.buy)); out(b, "rentnw", $(r.rent)); out(b, "own1", $(r.own1) + "/mo"); out(b, "value", $(r.value));
+    },
+    invest: function(b, o){
+      var r = C.invest(o);
+      out(b, "cf", $(r.cf) + "/mo"); out(b, "cap", DRB.pct(r.cap)); out(b, "coc", DRB.pct(r.coc)); out(b, "noi", $(r.noi)); out(b, "pay", $(r.pay)); out(b, "dscr", r.dscr.toFixed(2)); out(b, "cash", $(r.cash));
+      var big = b.querySelector("[data-o='cf']"); if (big) big.classList.toggle("neg", r.cf < 0);
+    }
+  };
+  root.querySelectorAll(".calc[data-calc]").forEach(function(box){
+    var kind = box.getAttribute("data-calc"), f = run[kind]; if (!f) return;
+    function go(){ var o = read(box); if (o.years) o.years = +o.years; f(box, o); }
+    box.addEventListener("input", go); box.addEventListener("change", go); go();
+  });
+});
+
+
+/* 04 · Rates ticker: refresh from the Bank of Canada Valet API. If the request fails, the built-in values stay. */
+DRB.on(function(root){
+  var boxes = root.querySelectorAll("[data-rates]"); if (!boxes.length) return;
+  var cfg = DRB.cfg(); if (cfg.rates_live === false) return;
+  var ids = ["V39079", "V80691311", "V80691335"];
+  fetch("https://www.bankofcanada.ca/valet/observations/" + ids.join(",") + "/json?recent=1").then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j || !j.observations || !j.observations.length) return;
+    var ob = j.observations[0], latest = "";
+    j.observations.forEach(function(o){ if (o.d > latest) latest = o.d; });
+    boxes.forEach(function(box){
+      box.querySelectorAll("[data-series]").forEach(function(dd){
+        var id = dd.getAttribute("data-series"), hit = null;
+        j.observations.forEach(function(o){ if (o[id] && o[id].v) hit = o[id].v; });
+        if (hit) dd.textContent = parseFloat(hit).toFixed(2) + "%";
+      });
+      var a = box.querySelector("[data-asof]"); if (a && latest) a.textContent = "as of " + new Date(latest + "T12:00:00").toLocaleDateString("en-CA", {month: "long", day: "numeric", year: "numeric"});
+    });
+  }).catch(function(){});
+});
+
+
+/* 05 · News hub: source filter, plus live headlines from the news endpoint when one is configured. */
+DRB.on(function(root){
+  var cfg = DRB.cfg();
+  root.querySelectorAll("[data-news]").forEach(function(box){
+    var list = box.querySelector(".news-l"), limit = +box.getAttribute("data-limit") || 9;
+    function filter(src){
+      box.querySelectorAll(".news-f button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-src") === src); });
+      var shown = 0; list.querySelectorAll("li").forEach(function(li){ var ok = !src || li.getAttribute("data-source") === src; li.hidden = !ok || shown >= limit; if (ok && shown < limit) shown++; });
+    }
+    box.querySelectorAll(".news-f button").forEach(function(b){ b.addEventListener("click", function(){ filter(b.getAttribute("data-src")); }); });
+    if (!cfg.news_endpoint) return;
+    fetch(cfg.news_endpoint).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (!j || !j.items || !j.items.length) return;
+      list.innerHTML = "";
+      j.items.slice(0, 30).forEach(function(n){
+        var li = document.createElement("li"), a = document.createElement("a"), d = new Date(n.date);
+        li.setAttribute("data-source", n.source); a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+        var meta = document.createElement("span"); meta.className = "meta"; var b = document.createElement("b"); b.textContent = n.source; meta.appendChild(b);
+        meta.appendChild(document.createTextNode(" · " + (isNaN(d) ? "" : d.toLocaleDateString("en-CA", {month: "short", day: "numeric"}))));
+        var t = document.createElement("span"); t.className = "t"; t.textContent = n.title;
+        var go = document.createElement("span"); go.className = "go"; go.textContent = "Read at " + n.source + " →";
+        a.appendChild(meta); a.appendChild(t); a.appendChild(go); li.appendChild(a); list.appendChild(li);
+      });
+      var u = box.querySelector("[data-updated]"); if (u) u.textContent = "just now";
+      filter("");
+    }).catch(function(){});
+  });
+});
+
+
+/* 06 · Market stats: sortable city table, and live refresh from the market endpoint.
+   When DRB's monthly job publishes a new report, every page shows the new month without re-pasting anything into GHL. */
+DRB.on(function(root){
+  root.querySelectorAll("table[data-sortable]").forEach(function(t){
+    var ths = t.querySelectorAll("thead th"), body = t.tBodies[0];
+    ths.forEach(function(th, i){
+      th.tabIndex = 0;
+      function go(){
+        var asc = th.getAttribute("aria-sort") === "descending"; ths.forEach(function(x){ x.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        var num = th.getAttribute("data-sort") === "num";
+        Array.prototype.slice.call(body.rows).sort(function(a, b){
+          var x = a.cells[i], y = b.cells[i];
+          var vx = num ? parseFloat(x.getAttribute("data-v")) : x.textContent, vy = num ? parseFloat(y.getAttribute("data-v")) : y.textContent;
+          return (num ? vx - vy : vx.localeCompare(vy)) * (asc ? 1 : -1);
+        }).forEach(function(r){ body.appendChild(r); });
+      }
+      th.addEventListener("click", go); th.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+    });
+  });
+
+  var cfg = DRB.cfg(); if (!cfg.market_endpoint) return;
+  fetch(cfg.market_endpoint).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.areas || (cfg.market_month && d.month + " " + d.year === cfg.market_month)) return;
+    var map = cfg.market_map || {};
+    root.querySelectorAll("[data-mkt]").forEach(function(box){
+      var a = d.areas[map[box.getAttribute("data-mkt")]]; if (!a) return;
+      function set(k, v){ var el = box.querySelector("[data-k='" + k + "']"); if (el && v != null) el.textContent = v; }
+      set("month", d.month + " " + d.year);
+      function num(v){ return v == null ? null : Number(v).toLocaleString("en-CA"); }
+      ["avg_price","median_price"].forEach(function(k){ if (a[k] != null) set(k, DRB.money(a[k])); });
+      set("sales", num(a.sales)); set("new_listings", num(a.new_listings)); set("dom", a.dom); set("sp_lp", a.sp_lp != null ? a.sp_lp + "%" : null);
+      set("active_listings", num(a.active_listings)); set("months_inventory", a.months_inventory);
+      if (a.hpi) { set("hpi", DRB.money(a.hpi.benchmark)); if (a.hpi.yoy_pct != null) { var y = Math.round(a.hpi.yoy_pct * 10) / 10 || 0; set("hpi_yoy", (y > 0 ? "+" : "") + y.toFixed(1) + "% vs last year"); } }
+      ["detached","semi","townhouse","condo_apt"].forEach(function(k){ if (a[k]) set(k, DRB.money(a[k].avg_price != null ? a[k].avg_price : a[k].benchmark)); });
+    });
+  }).catch(function(){});
+});
+
+
+/* 07 · Affordability quiz: steps through four answers, then uses DRB.calc.afford for the range. */
+DRB.on(function(root){
+  root.querySelectorAll("[data-quiz]").forEach(function(qz){
+    var steps = Array.prototype.slice.call(qz.querySelectorAll(".qstep")), res = qz.querySelector(".qres"), ans = {}, labels = {};
+    var n = qz.querySelector(".fsteps .n"), bar = qz.querySelector(".fsteps .bar i");
+    function show(i){ steps.forEach(function(s, k){ s.hidden = k !== i; }); if (n) n.textContent = "Question " + (i + 1) + " of " + steps.length; if (bar) bar.style.width = ((i + 1) / steps.length * 100) + "%"; var b = steps[i].querySelector("button"); if (b) b.focus(); }
+    steps.forEach(function(s, i){
+      s.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){
+        var key = s.getAttribute("data-q"); ans[key] = b.getAttribute("data-v"); labels[key] = b.textContent;
+        if (i < steps.length - 1) show(i + 1); else finish();
+      }); });
+    });
+    function finish(){
+      steps.forEach(function(s){ s.hidden = true; }); qz.querySelector(".fsteps").hidden = true;
+      var tax = ans.type === "condo" ? 300 : ans.type === "town" ? 380 : 450, condo = ans.type === "condo" ? 600 : ans.type === "town" ? 250 : 0;
+      var r = DRB.calc.afford({income: +ans.income, debts: +ans.debts, down: +ans.down, rate: 4.29, tax: tax, heat: 100, condo: condo, years: 25});
+      var hi = r.price, lo = Math.max(0, Math.round(hi * 0.88 / 5000) * 5000);
+      var text = hi ? DRB.money(lo) + " – " + DRB.money(hi) : "Let's talk numbers";
+      qz.querySelector("[data-range]").textContent = text;
+      qz.querySelector("[name=quiz_budget]").value = text;
+      qz.querySelector("[name=quiz_answers]").value = Object.keys(labels).map(function(k){ return k + ": " + labels[k]; }).join("; ");
+      res.hidden = false; var f = res.querySelector("input:not([type=hidden])"); if (f) f.focus();
+    }
+  });
+});
+
+
+/* 09 · Booking picker: next five weekdays and time slots, written into hidden fields the lead form sends. */
+DRB.on(function(root){
+  root.querySelectorAll("[data-book]").forEach(function(form){
+    var days = form.querySelector("[data-days]"), times = form.querySelector("[data-times]");
+    var dayIn = form.querySelector("[name=appointment_day]"), timeIn = form.querySelector("[name=appointment_time]");
+    var d = new Date(); d.setHours(12, 0, 0, 0); var made = 0;
+    while (made < 5) { d.setDate(d.getDate() + 1); var wd = d.getDay(); if (wd === 0 || wd === 6) continue;
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      var label = d.toLocaleDateString("en-CA", {weekday: "long", month: "long", day: "numeric"});
+      b.setAttribute("data-d", label); b.setAttribute("aria-label", label);
+      b.innerHTML = "<small>" + d.toLocaleDateString("en-CA", {weekday: "short"}) + "</small><b>" + d.getDate() + "</b>";
+      days.appendChild(b); made++; }
+    function pick(group, attr, input){ group.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return;
+      group.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); input.value = b.getAttribute(attr); }); }
+    pick(days, "data-d", dayIn); pick(times, "data-t", timeIn);
+    times.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    /* Require a day and time before the shared form handler runs */
+    form.addEventListener("submit", function(e){
+      if (dayIn.value && timeIn.value) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      var err = form.querySelector(".ferr"); err.textContent = dayIn.value ? "Pick a time for your call." : "Pick a day for your call."; err.hidden = false;
+      (dayIn.value ? times : days).querySelector("button").focus();
+    }, true);
+  });
+});
+
+
+/* 10 · Exit popup triggers */
+DRB.on(function(root){
+  var m = document.getElementById("drb-exit"); if (!m || root.hasAttribute("data-no-exit")) return;
+  var key = "drb-exit-shown", fired = false;
+  function fire(){ if (fired || DRB.store.get(key) || DRB.store.get("drb-lead")) return; if (document.querySelector(".modal:not([hidden])")) return; fired = true; DRB.store.set(key, "1"); DRB.modal("drb-exit", true); }
+  document.addEventListener("drb:lead", function(){ DRB.store.set("drb-lead", "1"); });
+  var desktop = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+  if (desktop) document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY <= 0) setTimeout(fire, 50); });
+  else {
+    setTimeout(fire, 45000);
+    window.addEventListener("scroll", function(){ var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.6) fire(); }, {passive: true});
+  }
+});
+
+
+</script>
