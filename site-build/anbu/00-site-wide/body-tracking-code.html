@@ -101,6 +101,20 @@
 /* One handler for every lead form on the site.
    Each <form class="lead" data-form="home-value" data-tag="web-home-value"> posts the same payload shape, so one GHL inbound-webhook
    workflow can route every form by its "form" and "tag" values. Demo mode shows the success state without sending anything. */
+/* Gets every lead ready for the CRM:
+   1. adds an inquiry-... tag that says what the person wants,
+   2. puts answers the CRM note has no slot for into the message,
+   3. sends every field, even blank ones, because GHL prints its own code when a field is missing. */
+DRB.leadReady = function(d){
+  var w = d.form === "contact" ? d.topic : d.form === "chat" ? d.intent : "", t = {"home-value": "seller", "dream-home": "buyer", "quiz": "buyer", "precon-vip": "precon", "investor-guide": "investor", "market-report": "market-report"}[d.form] ||
+    (/sell/i.test(w) ? "seller" : /pre/i.test(w) ? "precon" : /buy/i.test(w) ? "buyer" : /invest/i.test(w) ? "investor" : "general");
+  d.tag = d.tag + ",inquiry-" + t;
+  var names = {topic: "Interested in", strategy: "Strategy", bedrooms: "Bedrooms", condition: "Condition", preapproved: "Pre-approved", quiz_answers: "Quiz answers", utm_source: "Ad source", utm_campaign: "Campaign"};
+  var more = Object.keys(names).filter(function(k){ return d[k]; }).map(function(k){ return names[k] + ": " + d[k]; });
+  d.message = [d.message].concat(more).filter(Boolean).join(" | ");
+  "first_name last_name email phone address city area property_type home_type timeline budget quiz_budget purpose intent detail appointment_day appointment_time message start page_url".split(" ").forEach(function(k){ if (!d[k]) d[k] = ""; });
+  return d;
+};
 DRB.on(function(root){
   var cfg = DRB.cfg(), D = document;
   var qs = new URLSearchParams(location.search), track = {};
@@ -152,6 +166,7 @@ DRB.on(function(root){
       data.source = "Website";
       data.page_url = location.href.split("?")[0]; data.page_title = D.title;
       Object.keys(track).forEach(function(k){ data[k] = track[k]; });
+      DRB.leadReady(data);
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
       var done = function(){
         var card = form.closest(".fcard") || form.parentNode, ok = card.querySelector(".fdone");
@@ -190,7 +205,7 @@ DRB.on(function(root){
     else if (stage === "name") { lead.first_name = text; stage = "phone"; bot("Thanks, " + text + ". What's the best number for " + agentFirst + " to text you?"); }
     else if (stage === "phone") {
       if (text.replace(/\D/g, "").length < 10) { bot("That number looks short. Could you type the full 10-digit number?"); return; }
-      lead.phone = text; stage = "done"; lead.source = "Website"; lead.start = /sell/i.test(lead.intent || "") ? "start-seller" : (/pre/i.test(lead.intent || "") ? "start-precon" : (/buy/i.test(lead.intent || "") ? "start-buyer" : "")); lead.page_url = location.href.split("?")[0];
+      lead.phone = text; stage = "done"; lead.source = "Website"; lead.start = /sell/i.test(lead.intent || "") ? "start-seller" : (/pre/i.test(lead.intent || "") ? "start-precon" : (/buy/i.test(lead.intent || "") ? "start-buyer" : "")); lead.page_url = location.href.split("?")[0]; DRB.leadReady(lead);
       if (cfg.form_mode === "webhook" && cfg.form_webhook_url) fetch(cfg.form_webhook_url, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(lead).toString()}).catch(function(){});
       bot("Perfect. " + agentFirst + " will text you shortly. Want to pick a time for a quick call now?", ["Book a call", "I'm all set"]);
     } else if (stage === "done") {
